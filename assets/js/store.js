@@ -12,7 +12,7 @@ function escapeHTML(value){return String(value??'').replace(/[&<>"']/g,char=>({'
 function card(p){
  const href=productHref(p.name),name=escapeHTML(p.name),price=escapeHTML(p.price),old=escapeHTML(p.old||'');
  const image=p.img?'<img loading="lazy" src="'+escapeHTML(p.img)+'" alt="'+name+'" onerror=\'this.outerHTML="<div class=&quot;placeholder&quot;>VIN D’OC<br>PUUR NATUUR</div>"\'>':'<div class="placeholder">VIN D’OC<br>PUUR NATUUR</div>';
- return '<article class="product"><a href="'+href+'"><div class="product-img">'+image+'</div><h3>'+name+'</h3></a><div class="price">'+(old?'<s>'+old+'</s> &nbsp;':'')+price+'</div>'+(p.stock===false?'<span class="buy">NIET OP VOORRAAD</span>':'<a class="buy" href="'+href+'">BEKIJK PRODUCT</a>')+'</article>';
+ return '<article class="product"><a href="'+href+'"><div class="product-img">'+image+'</div><h3>'+name+'</h3></a><div class="price">'+(old?'<s>'+old+'</s> &nbsp;':'')+price+'</div>'+(p.stock===false?'<span class="buy">NIET OP VOORRAAD</span>':'<a class="buy" href="'+href+'">Bestel nu direct</a>')+'</article>';
 }
 function showCategory(key){const c=categoryData[key]||{title:key, intro:'Bekijk ons assortiment.',subs:[]};let list=catalog.filter(p=>p.cat===key);
 
