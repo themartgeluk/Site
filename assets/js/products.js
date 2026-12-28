@@ -3,8 +3,8 @@ const products=[
 {section:'popular',name:'Lavendelolie uit de Provence – 100% Puur',key:'lavendelolie',price:'€6,50',url:'https://vindocpuurnatuur.nl/lavendelolie-uit-de-provence'},
 {section:'popular',name:'Eco cosmetics - Haarmousse met granaatappel en gojibessen extract',key:'haarmousse',price:'€9,50',url:'https://vindocpuurnatuur.nl/haarmouse-van-eco-cosmetics-met-granaatappel-en-gojibessen',img:'https://vindocpuurnatuur.nl/image/cache/data/eco-cosmetics/eco-cosmetics-haarschuim-150x150-jpg.webp'},
 {section:'popular',name:'Maison du Laurier Aleppozeep 20% laurier',key:'aleppozeep',price:'€6,95',url:'https://vindocpuurnatuur.nl/aleppozeep-20-laurier',img:'https://vindocpuurnatuur.nl/image/cache/data/maison-du-laurier/aleppo_20_procent_laurier-1-150x150-jpg.webp'},
-{section:'new',name:'Sonett vloeibaar wasmiddel Color – 1,5 liter voor de bonte was',key:'sonett',price:'€8,99',url:'https://vindocpuurnatuur.nl/sonett-wasmiddel-color-1-5-liter'},
-{section:'new',name:'Najel vloeibare Aleppozeep 20% laurierolie – pompfles 500 ml',key:'najel',price:'€12,99',url:'https://vindocpuurnatuur.nl/najel-vloeibare-aleppozeep-20-laurier-500ml'},
+{section:'new',name:'Sonett vloeibaar wasmiddel Color – 1,5 liter voor de bonte was',key:'sonett',price:'€8,99',url:'https://vindocpuurnatuur.nl/sonett-wasmiddel-color-1-5-liter',img:'https://bo.nice-cdn.com/upload/image/product/large/default/26658_c11c4541.512x512.png'},
+{section:'new',name:'Najel vloeibare Aleppozeep 20% laurierolie – pompfles 500 ml',key:'najel',price:'€12,99',url:'https://vindocpuurnatuur.nl/najel-vloeibare-aleppozeep-20-laurier-500ml',img:'https://ec.nice-cdn.com/upload/image/product/large/default/41502_6b7ed44b.1024x1024.jpg'},
 {section:'new',name:'INCIA Droge Huid Crème 60 ml',key:'inciacreme',price:'€14,95',url:'https://vindocpuurnatuur.nl/incia-droge-huid-creme-60-ml'},
 {section:'new',name:'Glazen theelichtjeshouder ø 5 cm',key:'theelicht',price:'€0,85',url:'https://vindocpuurnatuur.nl/glazen-theelichtjeshouder-5-cm'},
 {section:'sale',name:'Savon de Marseille Vloeibare Zeep Lavendel AOP Bio Ecocert',price:'€9,95',old:'€10,60',url:'https://vindocpuurnatuur.nl/marseille-vloeibare-zeep-lavendel-aop-bio-ecocert-naturado-de-provence'},
@@ -18,7 +18,7 @@ function render(list,target){
  el.innerHTML=list.map(p=>{
   const href='?product='+encodeURIComponent(p.key||productSlug(p.name));
   const image=p.img?'<img loading="lazy" src="'+p.img+'" alt="'+p.name+'">':'<div class="placeholder">VIN D’OC<br>PUUR NATUUR</div>';
-  return '<article class="product"><a href="'+href+'"><div class="product-img">'+image+'</div><h3>'+p.name+'</h3></a><div class="price">'+(p.old?'<s>'+p.old+'</s> &nbsp;':'')+p.price+'</div><a class="buy" href="'+href+'">BEKIJK PRODUCT</a></article>';
+  return '<article class="product"><a href="'+href+'"><div class="product-img">'+image+'</div><h3>'+p.name+'</h3></a><div class="price">'+(p.old?'<s>'+p.old+'</s> &nbsp;':'')+p.price+'</div><a class="buy" href="'+href+'" >Bestel nu direct</a></article>';
  }).join('');
 }
 render(products.filter(p=>p.section==='popular'),'popular');
