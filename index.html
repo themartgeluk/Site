@@ -276,6 +276,38 @@ function applyCategoryFilters(){
 routeView.querySelectorAll('.filters input').forEach(input=>input.addEventListener('change',applyCategoryFilters));
 routeView.querySelector('#sort').addEventListener('change',applyCategoryFilters);
 }
+Object.assign(details,{
+'olive-elia-granaatappel-shampoo-bar-voor-dun-haar-80-gram':{
+name:'Olive-elia Granaatappel Shampoo Bar voor Dun Haar – 80 gram',price:'€12,95',model:'BASE-PB5H',brand:'Macrovita Olive-elia',delivery:'1-2 werkdagen',points:'13',url:'https://vindocpuurnatuur.nl/olive-elia-shampoo-bar-dun-haar-granaatappel-80-gram',
+desc:'Een vaste shampoo van 80 gram voor dun en futloos haar. De formule combineert granaatappelextract met reinigende ingrediënten en is bedoeld om het haar mild te wassen en meer volume en glans te geven.',
+sub:'Een plasticarm alternatief voor shampoo uit een fles, met een compacte vaste vorm en een formule gericht op fijn haar.',
+usage:'Maak het haar nat, wrijf de bar tussen natte handen of over het haar en masseer het schuim zachtjes in. Spoel daarna goed uit.'
+},
+'cadeaupakket-bath-time-savon-de-provence-of-marseille-met-loofah-hartje':{
+name:'Cadeaupakket Bath time - Savon de Provence of Marseille met loofah hartje',price:'€15,95',model:'Bath time',brand:"Vin d'Oc Puur Natuur",delivery:'1-2 werkdagen',points:'16',url:'https://vindocpuurnatuur.nl/bath-time-cadeaupakket',
+desc:'Een cadeaupakket met een fles vloeibare Savon de Provence van Naturado en een hartvormig sponsje van loofah. De zeep is verkrijgbaar in lavendel, verveine of orange.',
+sub:'De vloeibare zeep wordt traditioneel in Frankrijk gemaakt en heeft een Cosmos Organic-keurmerk. Het sponsje is gemaakt van de loofahplant en vormt een natuurlijk alternatief voor een kunststof spons.',
+usage:'Kies de gewenste geurvariant. Maak het loofahsponsje nat, gebruik een beetje zeep en spoel het sponsje na gebruik goed uit. Laat het aan de lucht drogen.'
+},
+'attitude-badkamer-en-wc-reiniger-anti-kalk':{
+name:'Attitude - Badkamer en WC reiniger anti kalk',price:'€5,00',model:'800 ml',brand:'Attitude',delivery:'1-2 werkdagen',points:'5',url:'https://vindocpuurnatuur.nl/attitude-badkamer-en-wc-reiniger-anti-kalk',
+desc:'Een badkamer- en toiletreiniger voor het verwijderen van kalk en dagelijks vuil. De formule is parfumvrij en hypoallergeen en is bedoeld voor douche- en toiletruimtes.',
+sub:'Geschikt voor verschillende tegeloppervlakken. De productinformatie vermeldt onder meer een formule zonder chloor en fosfaten en zonder strepen op het oppervlak.',
+usage:'Gebruik volgens de aanwijzingen op de verpakking. Test bij twijfel eerst op een onopvallende plek en meng schoonmaakmiddelen nooit met elkaar.'
+},
+'epsomzout-magnesiumsulfaat-1-kg':{
+name:'Epsomzout Magnesiumsulfaat 1 kg',price:'€8,25',model:'1 kg bus',brand:'Anae',delivery:'1-2 werkdagen',points:'7',url:'https://vindocpuurnatuur.nl/epsomzout-magnesiumsulfaat-1-kg',
+desc:'Epsomzout is magnesiumsulfaat, ook bekend als Engels zout of bitterzout. Het mineraal wordt onder meer gebruikt als badzout, voor een voetenbad, als scrub en voor toepassingen in huis en tuin.',
+sub:'Een veelzijdig mineraalproduct in een bus van 1 kilogram.',
+usage:'Uitsluitend voor uitwendig gebruik en voor huis en tuin. Niet innemen. Volg de aanwijzingen op de verpakking.'
+},
+'bodyfarm-ezelinnenmelk-zeep-110-gram':{
+name:'Bodyfarm Ezelinnenmelk Zeep 110 gram',price:'€7,50',model:'BASE-9JMT',brand:'Bodyfarm',delivery:'1-2 werkdagen',points:'7',url:'https://vindocpuurnatuur.nl/bodyfarm-ezelinnenmelk-zeep-110-gram',
+desc:'Een zeepblok van 110 gram met ezelinnenmelk, bedoeld voor de dagelijkse reiniging van de huid.',
+sub:'Een verzorgende zeep in vaste vorm.',
+usage:'Maak de zeep nat, laat schuimen op de handen of een washandje en spoel de huid na het wassen af.'
+}
+});
 function showProduct(key){let p=details[key];if(!p){const found=catalog.find(x=>slug(x.name)===key);p=found?{name:found.name,price:found.price,brand:'',model:'',delivery:'1-2 werkdagen',points:'',desc:found.name+'.',sub:'Bekijk de productinformatie.',usage:'Volg de aanwijzingen op de verpakking.',url:'#'}:null}if(!p){showCategory('persoonlijke-verzorging');return}routeView.innerHTML='<div class="crumb"><a href="./">Home</a> &gt; <a href="?category=persoonlijke-verzorging">Webshop</a> &gt; '+p.name+'</div><div class="detail-layout"><div class="detail-photo">'+(p.img?'<img src="'+p.img+'" alt="'+p.name+'">':'<div class="placeholder">VIN D\'OC<br>PUUR NATUUR</div>')+'</div><div class="detail-info"><h1>'+p.name+'</h1><div class="detail-meta">'+(p.model?'Model: '+p.model+' &nbsp; | &nbsp; ':'')+(p.brand?'Merk: '+p.brand:'')+'</div><div class="detail-price">'+p.price+'</div><div class="detail-note">Puur natuur, puur eerlijk. Handgeselecteerd. Zonder gedoe.</div><div class="detail-buy"><input type="number" min="1" value="1" aria-label="Aantal"><button type="button" id="addCart">Bestel nu direct</button></div><div class="detail-benefits">✓ Levertijd: '+p.delivery+'<br>✓ Veilig betalen<br>✓ Elke bestelling met zorg ingepakt<br>✓ '+(p.points?'Aantal Puur Punten: '+p.points:'Spaar Puur Punten bij elke aankoop')+'<br>✓ Vragen? info@vindocpuurnatuur.nl</div></div></div><div class="detail-tabs"><h2>Omschrijving</h2><p>'+p.desc+'</p><h3>Waarom kiezen voor dit product?</h3><p>'+p.sub+'</p><h3>Gebruik</h3><p>'+p.usage+'</p><h3>Verzending</h3><p>Gratis verzending vanaf € 55. Levertijd: '+p.delivery+'.</p></div>';routeView.classList.add('active');document.querySelectorAll('main>section,main>.banner,main>.trust').forEach(x=>x.style.display='none');}
 Object.assign(categoryData,{
 'bruisballen':{title:'Bruisballen',intro:'Ontdek onze selectie bruisballen binnen het assortiment van Vin d’OC Puur Natuur.',subs:[]},
