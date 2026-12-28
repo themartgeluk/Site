@@ -143,3 +143,64 @@ Object.assign(details,{
   usage:'Spray op het te reinigen oppervlak, volg de aanwijzingen op de verpakking en spoel of neem af zoals aangegeven. Test bij kwetsbare materialen eerst op een onopvallende plek.'
  }
 });
+
+/* Additional products whose individual pages and prices were checked on the live shop. */
+const verifiedProductUpdates=[
+ ['Marius Fabre - Savon de Marseille met olijfolie - ovaal','€7,95','natuurlijke-zeep'],
+ ['Werfzeep Boszeep','€7,95','natuurlijke-zeep'],
+ ['Bijenwasdinerkaars 23 cm','€6,50','in-huis'],
+ ['Dipam - Bijenwas theelichtje','€0,95','in-huis'],
+ ['Ben & Anna Tandenpasta Black','€6,95','persoonlijke-verzorging'],
+ ['Werfzeep Ylang Ylang','€8,45','natuurlijke-zeep'],
+ ['Natuurlijk natuurspons','€7,85','persoonlijke-verzorging']
+];
+for(const [name,price,cat] of verifiedProductUpdates){
+ const found=catalog.find(p=>p.name.toLowerCase()===name.toLowerCase());
+ if(found){found.price=price;found.cat=cat;}
+ else catalog.push({name,price,cat,stock:true});
+}
+const verifiedSlug=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+Object.assign(details,{
+ 'marius-fabre-savon-de-marseille-met-olijfolie-ovaal':{
+  name:'Marius Fabre - Savon de Marseille met olijfolie - ovaal',price:'€7,95',model:'ovaal 150gr',brand:'Marius Fabre',delivery:'1-2 werkdagen',points:'8',
+  desc:'Klassieke Savon de Marseille met olijfolie, afkomstig uit de regio Marseille. De zeep bevat geen toegevoegde kleurstoffen of parfum en is gemaakt volgens de traditionele Marseille-methode.',
+  sub:'Het ovale blok van 150 gram is makkelijk vast te houden. Het herkenningsteken van de Union des Professionnels du Savon de Marseille staat voor productie met plantaardige oliën in de traditionele regio.',
+  usage:'Gebruik als hand- of lichaamszeep en spoel na het wassen af.'
+ },
+ 'werfzeep-boszeep':{
+  name:'Werfzeep Boszeep',price:'€7,95',model:'Werfzeep Boszeep',brand:'Werfzeep',delivery:'1-2 werkdagen',points:'8',
+  desc:'Boszeep van Werfzeep, geïnspireerd op het Wickenburghse bos. De zeep combineert hydrolaten van grove den en zilverspar met extracten van onder andere hazelaar, es, braamblad en ginkgo biloba.',
+  sub:'Een aardse, frisse zeep met dennen- en sparrengeur. De zeep wordt ambachtelijk gemaakt met plantaardige oliën en botanische ingrediënten.',
+  usage:'Schuim de zeep op met water en spoel na gebruik af.'
+ },
+ 'bijenwasdinerkaars-23-cm':{
+  name:'Bijenwasdinerkaars 23 cm',price:'€6,50',model:'kaars',brand:'',delivery:'1-2 werkdagen',points:'6',
+  desc:'Een dinerkaars van bijenwas met een natuurlijke honinggeur. Bijenwas heeft van nature een warme okergele kleur en brandt doorgaans langer dan veel paraffinekaarsen.',
+  sub:'Gemaakt van natuurlijke bijenwas en geschikt als sfeervolle kaars voor in huis.',
+  usage:'Plaats in een passende, stabiele kandelaar. Laat een brandende kaars nooit onbeheerd achter.'
+ },
+ 'dipam-bijenwas-theelichtje':{
+  name:'Dipam - Bijenwas theelichtje',price:'€0,95',model:'1 st.',brand:'Dipam',delivery:'1-2 werkdagen',points:'1',
+  desc:'Theelichtje van 100% bijenwas. Dipam maakt producten van bijenwas met aandacht voor grondstoffen en verpakkingsmaterialen.',
+  sub:'Bijenwas is een natuurlijke grondstof. De theelichtjes branden doorgaans langer en produceren weinig rook en roet bij correct gebruik.',
+  usage:'Plaats in een geschikte theelichthouder op een hittebestendige ondergrond. Laat een brandend kaarsje nooit onbeheerd achter.'
+ },
+ 'ben-anna-tandenpasta-black':{
+  name:'Ben & Anna Tandenpasta Black',price:'€6,95',model:'tandenpasta-black',brand:'Ben&Anna',delivery:'1-2 werkdagen',points:'7',
+  desc:'Zwarte tandpasta van Ben & Anna met actieve kool, duindoorn, kamille en natuurlijke munt. De formule is vegan.',
+  sub:'De formule bevat onder meer gehydrateerde silica, xylitol, calciumhydroxyapatiet en bamboe-houtskoolpoeder.',
+  usage:'Gebruik een kleine hoeveelheid op de tandenborstel en volg de gebruiksaanwijzingen op de verpakking.'
+ },
+ 'werfzeep-ylang-ylang':{
+  name:'Werfzeep Ylang Ylang',price:'€8,45',model:'100 gr',brand:'Werfzeep',delivery:'1-2 werkdagen',points:'8',
+  desc:'Handgemaakte Werfzeep met ylang-ylang, palmarosa en roosgeranium. De zeep schuimt romig en heeft een bloemige, zoete geur.',
+  sub:'Biologisch, vegan en palmolievrij. De formule bevat plantaardige oliën, cacaoboter, etherische oliën en vanille-extract.',
+  usage:'Schuim de zeep op met water en spoel na gebruik af.'
+ },
+ 'natuurlijk-natuurspons':{
+  name:'Natuurlijk natuurspons',price:'€7,85',model:'11 cm',brand:'Croll & Denecke',delivery:'1-2 werkdagen',points:'8',
+  desc:'Een natuurlijke spons van ongeveer 11 cm. Natuurlijke sponzen nemen veel water op, voelen zacht aan en geven het water gemakkelijk weer af.',
+  sub:'De spons heeft een volledig open vezelstructuur. De cadeauverpakking is biologisch afbreekbaar.',
+  usage:'Niet in aanraking brengen met kokend water. Indien nodig wassen in een waszak op het wolprogramma.'
+ }
+});
