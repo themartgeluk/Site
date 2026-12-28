@@ -319,7 +319,7 @@ if(categoryKey)showCategory(categoryKey);else if(productKey)showProduct(productK
  }
  function applyFilters(){
   const panel=$('.filters');if(!panel)return;
-  const selected=all('.filter-group',panel).map(group=>({values:$('input:checked',group).map(x=>x.parentElement.textContent.trim())})).filter(g=>g.values.length);
+  const selected=all('.filter-group',panel).map(group=>({values:all('input:checked',group).map(x=>x.parentElement.textContent.trim())})).filter(g=>g.values.length);
   const cards=all('.route-products .product');let visible=0;
   cards.forEach(card=>{const text=card.textContent.toLocaleLowerCase('nl');const matches=selected.every(group=>group.values.some(v=>text.includes(v.toLocaleLowerCase('nl'))));card.style.display=matches?'':'none';if(matches)visible++});
   const count=$('.listing-top span');if(count)count.textContent=visible+' producten';
