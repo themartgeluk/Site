@@ -11,6 +11,7 @@ const scripts = [
   'assets/js/catalog.js',
   'assets/js/categories.js',
   'assets/js/product-details.js',
+  'assets/js/catalog-extended.js',
   'assets/js/store.js',
   'assets/js/ui.js'
 ];
@@ -36,4 +37,4 @@ for (const file of imports) {
   assert.ok(existsSync(resolved), `Missing imported stylesheet: ${file}`);
 }
 
-console.log('Smoke check passed: script order, JavaScript syntax, CSS imports and local product routing are valid.');
+console.log('Smoke check passed: script order, JavaScript syntax, CSS imports, standalone rendering and local product routing are valid.');
