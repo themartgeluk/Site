@@ -601,6 +601,32 @@ catalog.push(
 {name:'Savon de Marseille - Framboise met biologische sheaboter',price:'€3,50',cat:'natuurlijke-zeep'}
 );
 
+catalog.push(
+{name:'Natuurlijke Geurstokjes Relaxing Forest',price:'€22,75',cat:'nieuw'},
+{name:'Vloeibare zeep biologisch eucalyptus zwarte zeep 500 ml – Ecocert Cosmebio',price:'€9,95',old:'€10,60',cat:'nieuw'},
+{name:'Bruisballen duo: kies 2 voor € 10',price:'€10,00',old:'€11,00',cat:'nieuw'},
+{name:'Cadeaupakket Cleopatra – ezelinnenmelk douchegel, body butter, handcrème en spons',price:'€42,95',cat:'nieuw'},
+{name:'Hartzeepje lavendel – Franse zeep',price:'€1,50',cat:'nieuw',stock:false},
+{name:'Hartzeepje rozen – Franse zeep',price:'€1,50',cat:'nieuw'},
+{name:'Hartzeepje wit – lelietjes van dalen',price:'€1,50',cat:'nieuw'},
+{name:'Cadeaupakket Zo lief – hartjeszeep met luffa zeepbakje',price:'€5,25',cat:'nieuw'},
+{name:'Cadeaupakket Natuurlijke luxe – aloë vera bodylotion en avocadozeep',price:'€21,35',cat:'nieuw'},
+{name:'Cadeaupakket Zijdezacht – ezelinnenmelk body butter en handcrème',price:'€25,95',cat:'nieuw'},
+{name:'Cadeaupakket Winter verwennerij – lippenbalsem en handcrème',price:'€4,95',cat:'nieuw'},
+{name:'Cadeaupakket Voeten verwennerij – voetcrème en puimsteen',price:'€13,50',cat:'nieuw'},
+{name:'Cadeaupakket Blije Bij – bijenwaskaarsen, honing en Marseillezeep',price:'€12,50',cat:'nieuw'},
+{name:'Cadeaupakket Bath time - Savon de Provence of Marseille met loofah hartje',price:'€15,95',cat:'nieuw'},
+{name:'Sonett vloeibaar wasmiddel Lavendel – 5 liter Natuurlijk Fris en Zacht voor je Was',price:'€24,95',cat:'nieuw'},
+{name:'Zeepstang navulling 270gr Argan',price:'€9,25',cat:'nieuw'},
+{name:'Doos met 7 bijenwaskaarsen + glazen houder (188 g)',price:'€9,30',cat:'nieuw'},
+{name:'Dubbeltandige kam van Europees beukenhout, behandeld met bijenwas',price:'€14,95',cat:'nieuw'},
+{name:'Citroenzuur - La droguerie ecologique 500gr',price:'€5,50',cat:'nieuw'},
+{name:'Organische Ontkalkingsgel Toilet met Azijn',price:'€4,95',old:'€5,20',cat:'nieuw'},
+{name:'Incia: natuurlijke deodorant voor mannen | Fris & zelfverzekerd',price:'€8,99',cat:'nieuw'},
+{name:'Macrovita Olive Elia Body Butter Zonder Parfum – Intensieve Hydratatie',price:'€16,95',cat:'nieuw'},
+{name:'Maison du Laurier Aleppozeep 12% laurierbesolie',price:'€5,50',cat:'nieuw'},
+{name:'Proefzakje La Droquerie Super Geconcentreerd Waspoeder',price:'€0,95',cat:'nieuw'}
+);
 const navMap={'Persoonlijke Verzorging':'persoonlijke-verzorging','Haarverzorging':'haarverzorging','Natuurlijke zeep':'natuurlijke-zeep','No plastic':'no-plastic','Cadeaus':'cadeaus','In Huis':'in-huis','Eten & Drinken':'eten-drinken','Zelfzorg':'zelfzorg','DIY':'diy','Nieuw':'nieuw','Sale':'sale'};
 document.querySelectorAll('.nav a').forEach(a=>{const key=navMap[a.textContent.trim()];if(key)a.href='?category='+key});
 document.querySelectorAll('.feature-grid a').forEach(a=>{const t=a.querySelector('h3')?.textContent.trim();if(t&&navMap[t])a.href='?category='+navMap[t]});
