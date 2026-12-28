@@ -177,3 +177,9 @@ footer{background:#f4f5f0;border-top:1px solid #e2e4dc;padding:38px 24px 22px}
  .foot-inner{gap:18px 12px}
  .foot-inner h3{font-size:15px}
 }
+
+/* Missing source photography should leave a quiet white image stage, not a fake logo card. */
+.product-img .placeholder,.detail-photo .placeholder{font-size:0!important;letter-spacing:0!important;color:transparent!important;background:#fff}
+.product-img .placeholder:before,.detail-photo .placeholder:before{content:none!important}
+.product-img img{object-fit:contain}
+.product-img{background:#fff}
