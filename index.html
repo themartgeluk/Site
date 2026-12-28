@@ -726,6 +726,64 @@ liveAdditions.forEach(([name,price,cat,stock])=>{
   liveAdded++;
  }
 });
+
+/* Additional products and category copy checked against the current live shop */
+const moreLiveProducts=[
+["Aromaesti - Argan shampoo bar (Gekleurd Haar)","€10,00","haarverzorging"],
+["Aromaesti - Green Tea conditioner (vet haar)","€10,95","haarverzorging"],
+["Aromaesti - Honey Honing shampoo bar (gespleten haarpunten)","€10,00","haarverzorging"],
+["Aromaesti - Ocean shampoo bar (dagelijks gebruik)","€10,00","haarverzorging"],
+["Aromaesti - Olive shampoo bar (normaal haar)","€10,00","haarverzorging"],
+["Aromaesti - Orange Sinaasappel shampoo bar (Futloos Haar)","€10,00","haarverzorging"],
+["Aromaesti - Pomegranate - Granaatappel shampoo (Dunner Haar)","€10,00","haarverzorging"],
+["Aromaesti - Rozen shampoo bar (Droog haar)","€10,00","haarverzorging"],
+["HappySoaps - 3-in-1 Travel Wash Bar - Beach Breeze","€6,99","haarverzorging"],
+["HappySoaps - Aloe you vera much Shampoo bar (Beschadigd, normaal en vet haar)","€8,99","haarverzorging"],
+["Cadeaupakket Cleopatra – ezelinnenmelk douchegel, body butter, handcrème en spons","€42,95","cadeaus"],
+["HappySoaps - Aloë Vera Shaving Bar","€8,95","cadeaus"],
+["HappySoaps - Munt Shaving Bar","€8,95","cadeaus"],
+["Theelichtjes van Bijenwas in keramiek 4 st.","€8,95","cadeaus"],
+["Baard borstel","€6,95","cadeaus"],
+["Benecos - Miniset Foam up your life douche gel","€9,00","cadeaus"],
+["Bloemenkaart Hoera een Kleine","€3,95","cadeaus"],
+["Brievenbuspakketje baby blauw met verzorgingsproducten baby","€7,95","cadeaus"],
+["Brievenbuspakketje baby blauw met sokjes en zeep voor baby en ouders","€21,95","cadeaus"],
+["Brievenbuspakketje baby roze met sokjes en zeep voor baby en ouders","€21,95","cadeaus"],
+["Brievenbuspakketje baby roze met verzorgingsproducten baby","€7,95","cadeaus"],
+["Buurtje Hart Rammelaar | 100% Merino Wol & Beukenhout","€18,95","cadeaus"],
+["DIPAM Bijenwas Dompelkaars (F) ø 4.5 cm 30 cm.","€19,95","in-huis"],
+["DIY mini-set natuurlijke kaarsen maken","€5,50","in-huis"],
+["DIY waxinelichtjes maken met 3 mini-weckpotjes","€9,75","in-huis"],
+["DIY waxinelichtjes maken met 6 mini-weckpotjes","€12,95","in-huis"],
+["DIY-set natuurlijke kaarsen maken","€8,95","in-huis"],
+["dr. Beckmann Ossengalzeep","€2,45","in-huis"],
+["Ecodoo 3-in-1 Geconcentreerde Vaatwastabletten XL Bio","€14,95","in-huis",false],
+["Ecodoo Vaatwasmachine Tabletten - Krachtig & Ecologisch Schoon","€6,95","in-huis"],
+["Ecodoo Vaatwastabletten 3-in-1 Eco Geconcentreerd","€7,95","in-huis"],
+["Foodhuggers Fresh Greens set van 5 voedsel afdekkers","€19,25","in-huis"],
+["Pure Naturals BIO Arganolie 30 ml","€10,50","zelfzorg"],
+["Pure Naturals BIO Arganolie 50 ml","€18,00","zelfzorg"],
+["Feelruhe (feelcalm) geurcompositie","€4,95","zelfzorg"],
+["Fushi Biologische Calendulaolie 100 ml","€22,00","zelfzorg"],
+["Fushi biologische Castorolie","€8,00","zelfzorg"],
+["Happy Soaps anti-Insect Bar - Citronella en Krachtige Munt","€8,99","zelfzorg"],
+["Honing - Heldere Fluplandse honing van de Henriëtte hoeve","€6,95","zelfzorg"],
+["Kaneelschors etherische olie","€13,99","zelfzorg",false]
+];
+let addedMore=0;
+moreLiveProducts.forEach(([name,price,cat,stock])=>{
+ if(!catalog.some(p=>p.name.toLowerCase()===name.toLowerCase())){
+  catalog.push({name,price,cat,stock:stock!==false});
+  addedMore++;
+ }
+});
+Object.assign(categoryData,{
+'haarverzorging':{title:'Haarverzorging',intro:'Ontdek natuurlijke haarverzorging voor gezond, sterk en stralend haar. In deze categorie vind je zorgvuldig geselecteerde producten voor de dagelijkse verzorging van verschillende haartypes, met aandacht voor duurzaamheid en huidvriendelijke ingrediënten. Kies voor milde shampoos, voedende conditioners en effectieve haarverzorging zonder onnodige toevoegingen. Puur, bewust en passend bij een natuurlijke levensstijl.',subs:['Shampoo Bars','Conditioner Bars','Vloeibare Shampoo','Vloeibare conditioner','Styling producten','Verzorging']},
+'natuurlijke-zeep':{title:'Natuurlijke zeep',intro:'Ontdek onze natuurlijke zepen voor lichaam en handen. Hier vind je zorgvuldig geselecteerde producten die de huid op milde wijze reinigen en verzorgen. De collectie bestaat uit kwalitatieve zepen die passen binnen een bewuste en duurzame verzorgingsroutine, geschikt voor dagelijks gebruik.',subs:['Olijfzeep','Aleppozeep','Ezelinnenmelkzeep','Savon de Marseille','Werfzeep','Marius Fabre','Zeezoutzeep','Biologische vloeibare zeep']},
+'cadeaus':{title:'Cadeaus',intro:'Op zoek naar een duurzaam en origineel cadeau? In onze categorie Cadeaus vind je een zorgvuldig geselecteerd assortiment bewuste geschenken voor hem en haar, evenals compacte brievenbuscadeaus en producten uit de streek. Alle items zijn gekozen met aandacht voor kwaliteit, beleving en duurzaamheid. Ideaal voor wie een persoonlijk cadeau wil geven met een verhaal.',subs:['Voor haar','Voor hem','Brievenbuspakketjes','Uit de streek']},
+'in-huis':{title:'In Huis',intro:'Ontdek onze categorie In Huis met duurzame en eco-vriendelijke producten voor een bewuste leefomgeving. Hier vind je milieuvriendelijke oplossingen voor schoonmaken, wassen en het creëren van een prettige sfeer in huis. Alle producten zijn zorgvuldig geselecteerd met aandacht voor kwaliteit, functionaliteit en een lagere impact op het milieu. Zo maak je jouw huis schoner, duurzamer en aangenamer — op een natuurlijke manier.',subs:['Schoonmaken','Toilet','Tuin','Wassen in huis','Badkamer accessoires','Etherische Oliën','Geur in huis','Kaarsen','Keuken','Afwassen','Huisdieren']},
+'zelfzorg':{title:'Zelfzorg',intro:'Onze categorie Zelfzorg bestaat uit natuurlijke producten voor verzorging, ontspanning en dagelijkse ondersteuning. Van huidverzorging tot aromatische oliën en aanvullende verzorgingsproducten: alles is geselecteerd met oog voor kwaliteit, duurzaamheid en bewuste keuzes. Een complete collectie voor wie zelfzorg ziet als een essentieel onderdeel van een gezonde, evenwichtige levensstijl.',subs:['Geur','Huid','Insecten','Keelpijn/verkoudheid','Remedies van Toen','Spieren','Zon']}
+});
 const navMap={'Persoonlijke Verzorging':'persoonlijke-verzorging','Haarverzorging':'haarverzorging','Natuurlijke zeep':'natuurlijke-zeep','No plastic':'no-plastic','Cadeaus':'cadeaus','In Huis':'in-huis','Eten & Drinken':'eten-drinken','Zelfzorg':'zelfzorg','DIY':'diy','Nieuw':'nieuw','Sale':'sale'};
 document.querySelectorAll('.nav a').forEach(a=>{const key=navMap[a.textContent.trim()];if(key)a.href='?category='+key});
 document.querySelectorAll('.feature-grid a').forEach(a=>{const t=a.querySelector('h3')?.textContent.trim();if(t&&navMap[t])a.href='?category='+navMap[t]});
