@@ -6,9 +6,9 @@ const products=[
 {section:'new',name:'Sonett vloeibaar wasmiddel Color – 1,5 liter voor de bonte was',key:'sonett',price:'€8,99',url:'https://vindocpuurnatuur.nl/sonett-wasmiddel-color-1-5-liter',img:'https://bo.nice-cdn.com/upload/image/product/large/default/26658_c11c4541.512x512.png'},
 {section:'new',name:'Najel vloeibare Aleppozeep 20% laurierolie – pompfles 500 ml',key:'najel',price:'€12,99',url:'https://vindocpuurnatuur.nl/najel-vloeibare-aleppozeep-20-laurier-500ml',img:'https://ec.nice-cdn.com/upload/image/product/large/default/41502_6b7ed44b.1024x1024.jpg'},
 {section:'new',name:'INCIA Droge Huid Crème 60 ml',key:'inciacreme',price:'€14,95',url:'https://vindocpuurnatuur.nl/incia-droge-huid-creme-60-ml'},
-{section:'new',name:'Glazen theelichtjeshouder ø 5 cm',key:'theelicht',price:'€0,85',url:'https://vindocpuurnatuur.nl/glazen-theelichtjeshouder-5-cm'},
-{section:'sale',name:'Savon de Marseille Vloeibare Zeep Lavendel AOP Bio Ecocert',price:'€9,95',old:'€10,60',url:'https://vindocpuurnatuur.nl/marseille-vloeibare-zeep-lavendel-aop-bio-ecocert-naturado-de-provence'},
-{section:'sale',name:'Vloeibare zeep Karitéboter en Surgras BIO Ecocert',price:'€11,95',old:'€12,60',url:'https://vindocpuurnatuur.nl/naturado-provence-ecocert-bio-zeep-kariteboter-surgras-500ml'},
+{section:'new',name:'Glazen theelichtjeshouder ø 5 cm',key:'theelicht',price:'€0,85',url:'https://vindocpuurnatuur.nl/glazen-theelichtjeshouder-5-cm',img:'https://www.greenjump.nl/Foto/3065/7373/Original/Glazen-houder-voor-Dipam-theelichtjes-en-waxinelichtjes-Dipam.jpg'},
+{section:'sale',name:'Savon de Marseille Vloeibare Zeep Lavendel AOP Bio Ecocert',price:'€9,95',old:'€10,60',url:'https://vindocpuurnatuur.nl/marseille-vloeibare-zeep-lavendel-aop-bio-ecocert-naturado-de-provence',img:'https://img.ankorstore.com/products/images/1252128-47dfbc863f77e6.jpg?auto=compress&dpr=2&fit=min&fm=pjpg&force_format=webp&w=1600'},
+{section:'sale',name:'Vloeibare zeep Karitéboter en Surgras BIO Ecocert',price:'€11,95',old:'€12,60',url:'https://vindocpuurnatuur.nl/naturado-provence-ecocert-bio-zeep-kariteboter-surgras-500ml',img:'https://provence-argile.com/img/p/8/1/2/812.jpg'},
 {section:'sale',name:'Vloeibare Zeep Orange Argan BIO Ecocert',price:'€9,95',old:'€10,60',url:'https://vindocpuurnatuur.nl/naturado-riad-orange-argan-biologische-vloeibare-zeep-500ml'},
 {section:'sale',name:'Vloeibare Zeep Provence Verveine (Verbena) BIO Ecocert',price:'€9,95',old:'€10,60',url:'https://vindocpuurnatuur.nl/naturado-ecocert-biologische-vloeibare-zeep-provence-verbena-500ml'}
 ];
