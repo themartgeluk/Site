@@ -36,6 +36,14 @@ footer{background:#f4f3ed;padding:45px 28px 28px}.foot-inner{max-width:1280px;ma
 .route-view{display:none;padding:26px 0 60px}.route-view.active{display:block}.crumb{font-size:12px;color:#777;margin:4px 0 28px}.route-view h1{font-size:38px;margin:0 0 14px}.route-intro{max-width:850px;line-height:1.8;color:#62695e;font-size:14px;margin-bottom:28px}.category-layout{display:grid;grid-template-columns:235px 1fr;gap:35px}.filters{border:1px solid var(--line);padding:20px;height:max-content}.filters h3{font:18px Georgia;margin:0 0 18px}.filter-group{border-top:1px solid var(--line);padding:14px 0}.filter-group strong{display:block;font-size:12px;margin-bottom:10px}.filter-group label{display:flex;gap:8px;align-items:center;font-size:12px;color:#666;margin:9px 0}.filter-group input{accent-color:var(--green)}.listing-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;font-size:12px}.listing-top select{border:1px solid var(--line);padding:10px;background:white;color:var(--ink)}.route-products{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 16px}.route-products .product-img{aspect-ratio:1/1}.route-products .product h3{min-height:44px}.detail-layout{display:grid;grid-template-columns:1fr 1fr;gap:54px;align-items:start}.detail-photo{background:#f4f3ed;min-height:470px;display:grid;place-items:center}.detail-photo img{width:100%;height:100%;max-height:520px;object-fit:contain;mix-blend-mode:multiply}.detail-photo .placeholder{font:26px Georgia;color:#999}.detail-info h1{font-size:36px}.detail-meta{font-size:12px;color:#6c7168;margin:14px 0 22px}.detail-price{font-size:25px;margin:22px 0}.detail-note{font:16px Georgia;line-height:1.5;margin:20px 0}.detail-buy{display:flex;gap:10px;margin:20px 0}.detail-buy input{width:65px;padding:13px;border:1px solid var(--line)}.detail-buy button{background:var(--green);border:0;color:white;padding:13px 28px;cursor:pointer}.detail-benefits{border-top:1px solid var(--line);padding-top:18px;font-size:12px;line-height:2;color:#596254}.detail-tabs{border-top:1px solid var(--line);margin-top:50px;padding-top:24px;line-height:1.8;color:#555;font-size:14px}.detail-tabs h2{font-size:26px;color:var(--ink)}.detail-tabs h3{font-size:20px;color:var(--ink)}.crumb a{text-decoration:underline}
 @media(max-width:850px){.route-view{padding:18px 0 40px}.route-view h1{font-size:30px}.category-layout{grid-template-columns:1fr;gap:20px}.filters{padding:14px}.filter-group{padding:10px 0}.route-products{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px}.route-products .product h3{font-size:13px}.detail-layout{grid-template-columns:1fr;gap:24px}.detail-photo{min-height:300px;max-height:360px}.detail-info h1{font-size:30px}.detail-tabs{margin-top:30px}}
 
+
+.route-view .feature-grid{margin:24px 0 34px;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.route-view .feature{min-height:110px;padding:18px;background:#f2f1eb}
+.route-view .feature h3{font-size:19px}
+.route-view .filters{position:sticky;top:15px}
+.route-view .listing-top select{min-width:190px}
+@media(max-width:850px){.route-view .feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.route-view .filters{position:static}}
+
 </style>
 </head>
 <body>
@@ -164,6 +172,64 @@ document.querySelectorAll('.nav a').forEach(a=>{const key=navMap[a.textContent.t
 document.querySelectorAll('.feature-grid a').forEach(a=>{const t=a.querySelector('h3')?.textContent.trim();if(t&&navMap[t])a.href='?category='+navMap[t]});
 document.querySelectorAll('.product a').forEach(a=>{const name=a.querySelector('h3')?.textContent.trim();if(name)a.href=productHref(name)});
 document.querySelectorAll('.product .buy').forEach(a=>{const name=a.closest('.product')?.querySelector('h3')?.textContent.trim();if(name)a.href=productHref(name)});
+
+/* Expanded source-based catalogue and subcategory routes */
+catalog.push(
+{name:'Bon Sens - Balade en Foret shampoo bar (droog haar)',price:'€9,95',cat:'haarverzorging'},
+{name:"Bon Sens - Fete d'Hiver shampoo bar (elk haartype)",price:'€9,95',cat:'haarverzorging'},
+{name:'Bon Sens - Jardin des Herbes - shampoo bar (vet haar)',price:'€9,95',cat:'haarverzorging'},
+{name:'Bon Sens - Soleil du Matin shampoo bar (normaal haar)',price:'€9,95',cat:'haarverzorging'},
+{name:'Macrovita Olive-Elia - Argan Shampoo bar (voor gekleurd haar)',price:'€12,95',cat:'haarverzorging'},
+{name:'Macrovita Olive-Elia - Curly shampoo bar',price:'€12,95',cat:'haarverzorging'},
+{name:'Macrovita Olive-elia - Natuurlijke Shampoo Bar bij gevoelige huid, eczeem, psoriasis – 80 g',price:'€12,95',cat:'haarverzorging'},
+{name:'Macrovita Olive-Elia - Natuurlijke Shampoo Bar tegen Gespleten Haarpunten (Kokos) – 80 g',price:'€12,95',cat:'haarverzorging'},
+{name:'Macrovita Olive-elia - Natuurlijke Shampoo Bar voor Grijs & Futloos Haar (Lavendel) – 80 g',price:'€12,95',cat:'haarverzorging'},
+{name:'Macrovita Olive-Elia - Ocean shampoo bar (dagelijks gebruik)',price:'€10,95',cat:'haarverzorging'},
+{name:'Macrovita Olive-Elia - Shampoo Bar Gevoelige Hoofdhuid',price:'€12,95',cat:'haarverzorging'},
+{name:'Macrovita Olive-Elia - shampoobar Rosemary voor vet haar',price:'€12,95',cat:'haarverzorging'},
+{name:'Macrovita Olive-Elia Shampoo Bar tegen Haaruitval met Witte Thee',price:'€12,95',cat:'haarverzorging'},
+{name:'Macrovita Olive-elia Shampoobar voor Droge Hoofdhuid & Haar (honing)',price:'€12,95',cat:'haarverzorging'},
+{name:'Anae Rhassoul Klei Poeder - 500g',price:'€6,90',cat:'haarverzorging'},
+{name:'Aromaesti - Honey Honing shampoo bar (gespleten haarpunten)',price:'€10,00',cat:'haarverzorging'},
+{name:'Aromaesti - Ocean shampoo bar (dagelijks gebruik)',price:'€10,00',cat:'haarverzorging'},
+{name:'Aromaesti - Olive shampoo bar (normaal haar)',price:'€10,00',cat:'haarverzorging'},
+{name:'Aromaesti - Orange Sinaasappel shampoo bar (Futloos Haar)',price:'€10,00',cat:'haarverzorging'},
+{name:'Aromaesti - Pomegranate - Granaatappel shampoo (Dunner Haar)',price:'€10,00',cat:'haarverzorging'},
+{name:'Aromaesti - Rozen shampoo bar (Droog haar)',price:'€10,00',cat:'haarverzorging'},
+{name:'HappySoaps - 3-in-1 Travel Wash Bar - Beach Breeze',price:'€6,99',cat:'haarverzorging'},
+{name:'HappySoaps - Aloe you vera much Shampoo bar (Beschadigd, normaal en vet haar)',price:'€8,99',cat:'haarverzorging'},
+{name:'Eco Cosmetics Hair leave-in spray',price:'€9,50',cat:'haarverzorging'},
+{name:'Faith in Nature Conditioner Aloe Vera',price:'€6,99',cat:'haarverzorging'},
+{name:'Le Bon Sens - PALMYRE ZEEP',price:'€6,95',cat:'natuurlijke-zeep'},
+{name:'Le Bon Sens - PARADIS DES AMANDES ZEEP',price:'€6,95',cat:'natuurlijke-zeep'},
+{name:'Aphrodite Body Butter Amandel & Honing',price:'€15,95',cat:'persoonlijke-verzorging'},
+{name:'Aphrodite Body Butter Argan & Granaatappel',price:'€15,95',cat:'persoonlijke-verzorging'},
+{name:'Aphrodite Body Butter Mango & Papaya',price:'€15,95',cat:'persoonlijke-verzorging'},
+{name:'Aluin blokje',price:'€6,50',cat:'persoonlijke-verzorging'},
+{name:'Aphrodite - Bodylotion Aloë Vera (voor droge vochtarme huid)',price:'€11,95',cat:'persoonlijke-verzorging'},
+{name:'Aphrodite - Bodylotion met avocado en kamille (gevoelige huid)',price:'€11,95',cat:'persoonlijke-verzorging'}
+);
+Object.assign(categoryData,{
+'shampoo-bars':{title:'Shampoo Bars',intro:'Shampoo bars zijn een duurzaam alternatief voor vloeibare shampoo — zonder plastic fles, zonder onnodige toevoegingen en effectief voor elk haartype. De collectie bevat bars van onder andere Le Bon Sens, Macrovita Olive-Elia, Aromaesti en HappySoaps.',subs:[]},
+'conditioner-bars':{title:'Conditioner Bars',intro:'Vaste conditioner voor zachter en makkelijker doorkambaar haar, zonder plastic fles.',subs:[]},
+'vloeibare-shampoo':{title:'Vloeibare Shampoo',intro:'Natuurlijke vloeibare shampoos voor verschillende haartypes.',subs:[]},
+'vloeibare-conditioner':{title:'Vloeibare conditioner',intro:'Conditioners om het haar te verzorgen en makkelijker doorkambaar te maken.',subs:[]},
+'styling-producten':{title:'Styling producten',intro:'Natuurlijke styling en verzorging voor je haar.',subs:[]},
+'haarverzorging-verzorging':{title:'Verzorging',intro:'Extra verzorging voor haar en hoofdhuid.',subs:[]},
+'lichaam':{title:'Lichaam',intro:'Natuurlijke verzorging voor je lichaam, met onder meer body butters, bodylotions, oliën en deodorants.',subs:['Deodorant','Bodylotion','Olie','Parfums','Persoonlijke hygiëne','Bodywash bars']},
+'deodorant':{title:'Deodorant',intro:'Natuurlijke, duurzame en effectieve deodorants voor dagelijks gebruik. De collectie bevat verschillende vormen, zoals stick, crème, spray, roller en aluin.',subs:[]},
+'gezicht':{title:'Gezicht',intro:'Natuurlijke producten voor het reinigen en verzorgen van je gezicht.',subs:['Make-up reiniging','Olie','Oren','Reiniging','Verzorgend']},
+'handen-en-voeten':{title:'Handen en Voeten',intro:'Verzorgingsproducten voor handen en voeten.',subs:['Handen','Voeten']},
+'mond':{title:'Mond',intro:'Bewuste producten voor dagelijkse mondverzorging.',subs:['Lippenbalsem','Tandenborstel','Tandpasta']},
+'baby-en-kinderen':{title:'Baby & Kinderen',intro:'Zachte, natuurlijke verzorgingsproducten voor baby’s en kinderen.',subs:['Haartjes','Handjes wassen','Huid verzorging','Rompertjes','Tandjes','Wassen','Zonbescherming']},
+'in-huis-schoonmaken':{title:'Schoonmaken',intro:'Duurzame schoonmaakproducten voor een schoon huis.',subs:[]},
+'zeep':{title:'Zeep',intro:'Natuurlijke zepen voor dagelijkse verzorging.',subs:['Olijfzeep','Franse Olijfzeep','Italiaanse olijfzeep','Aleppo zeep','Ezelinnenmelkzeep','Savon de Marseille']},
+'eten-drinken':{title:'Eten & Drinken',intro:'Bewuste producten voor in de keuken en onderweg.',subs:['Bewaren en meenemen','Flessen en Bekers','Olie, azijn en smaakmakers','Streekproducten','Thee','Zoethoudertjes']}
+});
+const hairSubs=['shampoo-bars','conditioner-bars','vloeibare-shampoo','vloeibare-conditioner','styling-producten','haarverzorging-verzorging'];
+hairSubs.forEach(k=>{const el=categoryData[k];if(el)el.title=el.title});
+const allSort=document.getElementById('sort');
+
 if(categoryKey)showCategory(categoryKey);else if(productKey)showProduct(productKey);
 })();
 </script>
