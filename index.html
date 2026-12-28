@@ -413,6 +413,34 @@ catalog.push(
 {name:'HappySoaps - Baby Shampoo en Body Wash Bar (Aloë Vera)',price:'€8,95',cat:'persoonlijke-verzorging'}
 );
 
+
+catalog.push(
+{name:'HappySoaps - Baby Shampoo en Body Wash Bar (Little sunshine)',price:'€8,95',cat:'persoonlijke-verzorging'},
+{name:'HappySoaps - Body Lotion Bar - Aloë You Vera Much',price:'€9,95',cat:'persoonlijke-verzorging'},
+{name:'HappySoaps - Body Lotion Bar - Exotic Ylang Ylang',price:'€9,95',cat:'persoonlijke-verzorging'},
+{name:'HappySoaps - Body Lotion Bar - Fresh Bergamot',price:'€9,95',cat:'persoonlijke-verzorging'},
+{name:'HappySoaps - Body Lotion Bar - Secret Sandalwood',price:'€9,95',cat:'persoonlijke-verzorging'},
+{name:'HappySoaps - Body Lotion Bar- Fruitfull Passion',price:'€9,95',cat:'persoonlijke-verzorging'},
+{name:'HappySoaps - Body oil bar - Aloë You Vera Much - baby en kids',price:'€9,99',cat:'persoonlijke-verzorging'},
+{name:'HappySoaps - Body oil bar - Little sunshine - baby en kids',price:'€9,99',cat:'persoonlijke-verzorging'},
+{name:'HappySoaps - Body Oil Bar – Exotic Ylang Ylang',price:'€9,95',cat:'persoonlijke-verzorging'},
+{name:'HappySoaps - Body Oil Bar – Wonderful Fig',price:'€6,99',cat:'persoonlijke-verzorging'},
+{name:'HappySoaps - Body Wash Bar - Aloë You Vera Much',price:'€6,99',cat:'persoonlijke-verzorging'},
+{name:'HappySoaps - Body Wash Bar - Cinnamon Roll',price:'€6,99',cat:'persoonlijke-verzorging',stock:false},
+{name:'HappySoaps - Body Wash Bar - Cozy Vanilla',price:'€6,99',cat:'persoonlijke-verzorging',stock:false},
+{name:'HappySoaps - Body Wash Bar - In Need of Vitamin Sea',price:'€6,99',cat:'persoonlijke-verzorging'},
+{name:'HappySoaps - Gezichtsreiniger Bar Lavendel',price:'€8,99',cat:'persoonlijke-verzorging'},
+{name:'HappySoaps - Gezichtsreiniger Bar – Charming Charcoal',price:'€8,99',cat:'persoonlijke-verzorging'},
+{name:'HappySoaps - Hand en Voetcrème Bar Aloë You Vera Much',price:'€7,99',cat:'persoonlijke-verzorging'},
+{name:'HappySoaps - Hand en Voetcrème Bar Fruitful Passion',price:'€7,99',cat:'persoonlijke-verzorging'},
+{name:'HappySoaps - Hand en Voetcrème Bar Soft Argan',price:'€7,99',cat:'persoonlijke-verzorging'},
+{name:'HappySoaps - Konjac 100% natuurlijke Spons – (Alle huidtypen)',price:'€7,50',cat:'persoonlijke-verzorging'},
+{name:'HappySoaps - Konjac 100% natuurlijke Spons – (Gevoelige huid)',price:'€7,50',cat:'persoonlijke-verzorging'},
+{name:'HappySoaps - Konjac 100% natuurlijke Spons – (Vette huid)',price:'€7,50',cat:'persoonlijke-verzorging'},
+{name:'HappySoaps - Kruidnagel en Salie body bar',price:'€6,95',cat:'persoonlijke-verzorging'},
+{name:'HappySoaps - La Vie en Rose Body Wash Bar',price:'€6,99',cat:'persoonlijke-verzorging'}
+);
+
 const navMap={'Persoonlijke Verzorging':'persoonlijke-verzorging','Haarverzorging':'haarverzorging','Natuurlijke zeep':'natuurlijke-zeep','No plastic':'no-plastic','Cadeaus':'cadeaus','In Huis':'in-huis','Eten & Drinken':'eten-drinken','Zelfzorg':'zelfzorg','DIY':'diy','Nieuw':'nieuw','Sale':'sale'};
 document.querySelectorAll('.nav a').forEach(a=>{const key=navMap[a.textContent.trim()];if(key)a.href='?category='+key});
 document.querySelectorAll('.feature-grid a').forEach(a=>{const t=a.querySelector('h3')?.textContent.trim();if(t&&navMap[t])a.href='?category='+navMap[t]});
