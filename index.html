@@ -519,7 +519,7 @@ if(categoryKey)showCategory(categoryKey);else if(productKey)showProduct(productK
  const input=$('#search'),searchWrap=$('.search');
  if(input&&searchWrap){
   const results=document.createElement('div');results.className='search-results';results.id='searchResults';searchWrap.appendChild(results);
-  function collect(){const map=new Map();all('.product').forEach(card=>{const name=$('h3',card)?.textContent?.trim();if(!name)return;const price=parsePrice($('.price',card)?.textContent);const href=$('a',card)?.getAttribute('href')||'#';map.set(name,{name,price,href})});return [...map.values()]}
+  function collect(){const map=new Map();catalog.forEach(p=>{if(!p.name)return;map.set(p.name,{name:p.name,price:parsePrice(p.price),href:'?product='+slug(p.name)})});return [...map.values()]}
   function update(){const q=input.value.trim().toLocaleLowerCase('nl');if(q.length<2){results.classList.remove('open');return}const found=collect().filter(p=>p.name.toLocaleLowerCase('nl').includes(q)).slice(0,9);results.innerHTML=found.length?found.map(p=>'<a class="search-result" href="'+esc(p.href)+'"><span>'+esc(p.name)+'</span><small>'+euro(p.price)+'</small></a>').join(''):'<div class="search-result">Geen producten gevonden in deze selectie</div>';results.classList.add('open')}
   input.addEventListener('input',update);input.addEventListener('focus',update);document.addEventListener('click',e=>{if(!searchWrap.contains(e.target))results.classList.remove('open')});
   input.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();update();const first=$('.search-result[href]',results);if(first)location.href=first.href}});
