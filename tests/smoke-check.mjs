@@ -26,8 +26,14 @@ for (const file of scripts) {
 
 assert.match(html, /assets\/css\/main\.css/, 'HTML must load the stylesheet entry point');
 assert.match(html, /assets\/css\/visual-fidelity\.css/, 'HTML must load the storefront visual reconstruction stylesheet');
+assert.match(html, /assets\/css\/homepage-reference\.css/, 'HTML must load the reference-matched homepage stylesheet');
 assert.ok(existsSync(resolve(root, 'assets/css/visual-fidelity.css')), 'Missing visual reconstruction stylesheet');
-assert.match(read('assets/css/visual-fidelity.css'), /\.hero-art\{display:flex!important\}/, 'The homepage campaign artwork must be visible');
+assert.ok(existsSync(resolve(root, 'assets/css/homepage-reference.css')), 'Missing reference-matched homepage stylesheet');
+const referenceCss = read('assets/css/homepage-reference.css');
+assert.match(referenceCss, /\.hero-art\{display:block!important/, 'The reference campaign banner must be visible');
+assert.match(referenceCss, /data:image\/jpeg;base64/, 'Reference campaign artwork must be embedded locally');
+assert.match(referenceCss, /\.campaign-care\{background-image:/, 'The reference campaign panels must be present');
+assert.match(referenceCss, /\.brand-strip\{display:block/, 'The reference brand logo strip must be visible');
 assert.doesNotMatch(html, /<iframe\b/i, 'The storefront must not be an iframe');
 assert.doesNotMatch(html, /http-equiv\s*=\s*["']refresh/i, 'The storefront must not use a meta refresh');
 assert.match(read('assets/js/products.js'), /const href='\?product='/, 'Featured products must link to local product routes');
