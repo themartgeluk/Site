@@ -7,7 +7,7 @@ const pageKey=params.get('page');
 
 function slug(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}
 function categorySlugForLabel(label){const aliases={'Verzorging':'haarverzorging-verzorging','Aleppozeep':'aleppo-zeep','Insecten':'insectenbestrijding'};return aliases[label]||slug(label)}
-function productHref(name){const found=homeProducts.find(x=>x[0]===name);return found?'?product='+found[2]:'?product='+slug(name)}
+function productHref(name){const found=catalog.find(x=>x.name===name);return '?product='+encodeURIComponent(found?.key||slug(name))}
 function escapeHTML(value){return String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));}
 function card(p){
  const href=productHref(p.name),name=escapeHTML(p.name),price=escapeHTML(p.price),old=escapeHTML(p.old||'');
@@ -108,7 +108,7 @@ usage:'Maak de zeep nat, laat schuimen op de handen of een washandje en spoel de
 });
 function showProduct(key){
  let p=details[key];
- const catalogueProduct=catalog.find(x=>slug(x.name)===key);
+ const catalogueProduct=catalog.find(x=>x.key===key||slug(x.name)===key);
  if(!p&&catalogueProduct)p={name:catalogueProduct.name,price:catalogueProduct.price,brand:'',model:'',delivery:'1-2 werkdagen',points:'',desc:catalogueProduct.name+'.',sub:'Bekijk de productinformatie.',usage:'Volg de aanwijzingen op de verpakking.',url:'#'};
  if(!p){showCategory('persoonlijke-verzorging');return;}
  if(catalogueProduct)p={...catalogueProduct,...p,img:p.img||catalogueProduct.img,price:p.price||catalogueProduct.price,old:p.old||catalogueProduct.old,stock:p.stock??catalogueProduct.stock};
