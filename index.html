@@ -525,6 +525,34 @@ catalog.push(
 {name:'Rozenbottel Herfstzeep',price:'€8,45',cat:'natuurlijke-zeep'}
 );
 
+
+catalog.push(
+{name:'Saules - Natuurlijke scrub zeep cranberry',price:'€3,50',cat:'natuurlijke-zeep'},
+{name:'Savon d’Alep Royal Extra vloeibaar',price:'€8,00',cat:'natuurlijke-zeep'},
+{name:'Savon de Marseille - 100gr biologische arganolie - Elle',price:'€3,40',cat:'natuurlijke-zeep'},
+{name:'Savon de Marseille - 100gr biologische arganolie - PAPI',price:'€3,40',cat:'natuurlijke-zeep'},
+{name:'Savon de Marseille - Aloe Vera met biologische sheaboter',price:'€3,50',cat:'natuurlijke-zeep'},
+{name:'Savon de Marseille - Amande Douce met biologische sheaboter',price:'€3,50',cat:'natuurlijke-zeep'},
+{name:'Savon de Marseille - Ambre Boisée met biologische shea boter',price:'€3,50',cat:'natuurlijke-zeep'},
+{name:'Savon de Marseille - Beurre de Karité met biologische sheaboter',price:'€3,50',cat:'natuurlijke-zeep'},
+{name:'Savon de Marseille - Bois de Santal (sandalwood) met biologische sheaboter',price:'€3,50',cat:'natuurlijke-zeep'},
+{name:'Savon de Marseille - Cerise met biologische shea boter',price:'€3,50',cat:'natuurlijke-zeep'},
+{name:'Savon de Marseille - Chevrefeuille met biologische sheaboter',price:'€3,50',cat:'natuurlijke-zeep'},
+{name:'Savon de Marseille - Citron met biologische sheaboter',price:'€3,50',cat:'natuurlijke-zeep'},
+{name:'Savon de Marseille - Citron Vert (Limoen) met biologische sheaboter',price:'€3,50',cat:'natuurlijke-zeep'},
+{name:'Savon de Marseille - Crushed lavendel met biologische sheaboter',price:'€3,50',cat:'natuurlijke-zeep'},
+{name:'Savon de Marseille - Crushed Romarin (rozemarijn) met biologische sheaboter',price:'€3,50',cat:'natuurlijke-zeep'},
+{name:'Savon de marseille - Douchezeep lait d’Anesse',price:'€9,50',cat:'natuurlijke-zeep'},
+{name:'Savon de Marseille - Eglantine met biologische sheaboter',price:'€3,50',cat:'natuurlijke-zeep'},
+{name:'Savon de Marseille - Eucalyptus met biologische sheaboter',price:'€3,50',cat:'natuurlijke-zeep',stock:false},
+{name:'Savon de Marseille - Fleur de Cerisier met biologische Sheaboter',price:'€3,50',cat:'natuurlijke-zeep'},
+{name:'Savon de Marseille - Fleur de Coton met biologische sheaboter',price:'€3,50',cat:'natuurlijke-zeep',stock:false},
+{name:'Savon de Marseille - Fleur de Lotus met biologische sheaboter',price:'€3,50',cat:'natuurlijke-zeep'},
+{name:'Savon de Marseille - Fleur de Pommier met biologische sheaboter',price:'€3,50',cat:'natuurlijke-zeep'},
+{name:'Savon de Marseille - Fraise des bois met biologische sheaboter',price:'€3,50',cat:'natuurlijke-zeep'},
+{name:'Savon de Marseille - Framboise met biologische sheaboter',price:'€3,50',cat:'natuurlijke-zeep'}
+);
+
 const navMap={'Persoonlijke Verzorging':'persoonlijke-verzorging','Haarverzorging':'haarverzorging','Natuurlijke zeep':'natuurlijke-zeep','No plastic':'no-plastic','Cadeaus':'cadeaus','In Huis':'in-huis','Eten & Drinken':'eten-drinken','Zelfzorg':'zelfzorg','DIY':'diy','Nieuw':'nieuw','Sale':'sale'};
 document.querySelectorAll('.nav a').forEach(a=>{const key=navMap[a.textContent.trim()];if(key)a.href='?category='+key});
 document.querySelectorAll('.feature-grid a').forEach(a=>{const t=a.querySelector('h3')?.textContent.trim();if(t&&navMap[t])a.href='?category='+navMap[t]});
