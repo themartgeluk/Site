@@ -361,6 +361,58 @@ function showInfo(key){
  document.querySelectorAll('main>section,main>.banner,main>.trust').forEach(x=>x.style.display='none');
 }
 
+
+catalog.push(
+{name:'Dutch soap - vloeibare Noord Zee Zeewier zeep',price:'€12,00',cat:'natuurlijke-zeep'},
+{name:'Dutch Soap Company Salty Sealand Samphire Zeep',price:'€7,95',cat:'natuurlijke-zeep'},
+{name:'Dutch Soap – Gastenzeepje in knop Blik (duindoorn)',price:'€3,95',cat:'natuurlijke-zeep'},
+{name:'Eco Cosmetics - Baby en kids shampoo-douchegel',price:'€10,50',cat:'persoonlijke-verzorging'},
+{name:'Eco cosmetics - Baby en Kids Zonnecrème SPF 50',price:'€23,95',cat:'persoonlijke-verzorging'},
+{name:'Eco Cosmetics - Deo roller granaatappel, gojibes',price:'€5,95',cat:'persoonlijke-verzorging'},
+{name:'Eco cosmetics - Naturals dagcrème voor elk huidtype',price:'€10,25',cat:'persoonlijke-verzorging'},
+{name:'Eco cosmetics - Naturals intensieve gezichtscreme',price:'€12,90',cat:'persoonlijke-verzorging'},
+{name:'Eco Cosmetics - Verzorgende Bodylotion met Olijfblad & Granaatappel',price:'€9,25',cat:'persoonlijke-verzorging'},
+{name:'Eco cosmetics - zonnelotion/crème SPF20, zonder parfum en alcohol, 100ml',price:'€18,95',cat:'persoonlijke-verzorging'},
+{name:'Eco Cosmetics handcrème met Echinacea & Druivenpitolie',price:'€5,95',cat:'persoonlijke-verzorging'},
+{name:'Elderflower (vlierbloesem) & lavendel zomerzeep',price:'€8,45',cat:'natuurlijke-zeep'},
+{name:'Ezelinnenmelkzeep Aloe vera',price:'€5,50',cat:'natuurlijke-zeep'},
+{name:'Ezelinnenmelkzeep Arganolie',price:'€6,50',cat:'natuurlijke-zeep'},
+{name:'Fair Squared - Apricot Make-up remover 100 ml',price:'€14,95',cat:'persoonlijke-verzorging'},
+{name:'Fair squared - Arganolie 100 ML',price:'€14,70',cat:'persoonlijke-verzorging'},
+{name:'Fair Squared - Baard zeep koffie',price:'€8,95',cat:'natuurlijke-zeep'},
+{name:'Fair Squared - Handcrème Olijf',price:'€6,95',cat:'persoonlijke-verzorging'},
+{name:'Fair Squared Argan Facial Mask voor droge huid',price:'€9,95',cat:'persoonlijke-verzorging'},
+{name:'FairSquared - Apricot scheerolie - 30 ML',price:'€17,95',cat:'persoonlijke-verzorging'},
+{name:'FairSquared - Argan aftershave Balm',price:'€11,95',cat:'persoonlijke-verzorging'},
+{name:'Faith in Nature Drakenfruit Handzeep',price:'€5,25',cat:'persoonlijke-verzorging'},
+{name:'Franse olijfzeep ezelinnenmelk - 250 gram',price:'€4,95',cat:'natuurlijke-zeep'},
+{name:'Franse olijfzeep kamperfoelie - 250 gr',price:'€4,95',cat:'natuurlijke-zeep'},
+{name:'Franse olijfzeep lavendel - 250 gr',price:'€4,95',cat:'natuurlijke-zeep',stock:false},
+{name:'Franse olijfzeep lelietje-van-dalen - 250gr',price:'€4,95',cat:'natuurlijke-zeep'},
+{name:'Franse olijfzeep Linde - 250 gr',price:'€4,95',cat:'natuurlijke-zeep'},
+{name:'Franse olijfzeep met monoi olie - 250 gr',price:'€4,95',cat:'natuurlijke-zeep'},
+{name:'Franse olijfzeep met olijfolie - 250 gr',price:'€4,95',cat:'natuurlijke-zeep'},
+{name:'Franse olijfzeep rozenzeep - 250 gr',price:'€4,95',cat:'natuurlijke-zeep',stock:false},
+{name:'Franse Olijfzeep Verbena - 250 gr',price:'€4,95',cat:'natuurlijke-zeep'},
+{name:'Franse olijfzeep voor mannen - 250 gr',price:'€4,95',cat:'natuurlijke-zeep'},
+{name:'Franse olijfzeep zachte amandelolie - 250 gr',price:'€4,95',cat:'natuurlijke-zeep'},
+{name:'Fruttalabbra framboos Lippenbalsem met kleur',price:'€7,00',cat:'persoonlijke-verzorging'},
+{name:'Fruttalabbra rose, Lippenbalsem met kleur',price:'€7,00',cat:'persoonlijke-verzorging'},
+{name:'Fushi Biologische Calendulaolie 100 ml',price:'€22,00',cat:'persoonlijke-verzorging'},
+{name:'Fushi biologische Castorolie',price:'€8,00',cat:'persoonlijke-verzorging'},
+{name:'Fushi Zoete amandelolie BIO',price:'€15,00',cat:'persoonlijke-verzorging',stock:false},
+{name:'Gastenzeepje met olijfolie',price:'€1,00',cat:'natuurlijke-zeep'},
+{name:'Gezichtsreiniging lotion - green tea - 500 ml',price:'€29,95',cat:'persoonlijke-verzorging'},
+{name:'Gezichtsscrub - abrikoos - 50 ml',price:'€6,69',cat:'persoonlijke-verzorging'},
+{name:'Green Goose - Bamboe Tandenborstels 4 Stuks Medium',price:'€6,25',cat:'persoonlijke-verzorging'},
+{name:'Hand Cream Daily Care',price:'€4,95',cat:'persoonlijke-verzorging'},
+{name:'Hand Cream Intensive Care',price:'€4,95',cat:'persoonlijke-verzorging'},
+{name:'Handcrème voor intensieve hydratatie 75ml',price:'€7,95',cat:'persoonlijke-verzorging'},
+{name:'HappySoaps - 3-in-1 Travel Wash Bar - Beach Breeze',price:'€6,99',cat:'persoonlijke-verzorging'},
+{name:'HappySoaps - Arganolie en Rozemarijn body wash bar',price:'€6,95',cat:'persoonlijke-verzorging'},
+{name:'HappySoaps - Baby Shampoo en Body Wash Bar (Aloë Vera)',price:'€8,95',cat:'persoonlijke-verzorging'}
+);
+
 const navMap={'Persoonlijke Verzorging':'persoonlijke-verzorging','Haarverzorging':'haarverzorging','Natuurlijke zeep':'natuurlijke-zeep','No plastic':'no-plastic','Cadeaus':'cadeaus','In Huis':'in-huis','Eten & Drinken':'eten-drinken','Zelfzorg':'zelfzorg','DIY':'diy','Nieuw':'nieuw','Sale':'sale'};
 document.querySelectorAll('.nav a').forEach(a=>{const key=navMap[a.textContent.trim()];if(key)a.href='?category='+key});
 document.querySelectorAll('.feature-grid a').forEach(a=>{const t=a.querySelector('h3')?.textContent.trim();if(t&&navMap[t])a.href='?category='+navMap[t]});
