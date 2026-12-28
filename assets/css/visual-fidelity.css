@@ -208,3 +208,38 @@ footer{padding:43px 28px 22px;background:#f4f3ed;border-top:1px solid #e2e4dc}
  .foot-inner{gap:18px 12px}
  .foot-inner h3{font-size:15px}
 }
+/* Homepage corrections based on the live storefront structure */
+.topline{display:none!important}
+.trust{gap:0 12px;justify-content:center;margin:0;padding:16px 0 18px;border:0;border-bottom:1px solid var(--line);font-size:12px}
+.trust span:before{content:none!important}
+.trust span+span:before{content:"·"!important;display:inline-block;margin:0 12px 0 0;color:#9a9d91;font-weight:400}
+.trust span+span{border:0!important;padding:0!important}
+.banner{margin:0 0 35px;padding:13px 15px;background:#425b3e;color:#fff;font-size:10px;letter-spacing:1.05px}
+.hero{background:#fff;border:0;padding:32px 12px 28px;margin-bottom:0}
+.hero-copy{max-width:890px}
+.hero-copy h1{font-size:clamp(30px,3vw,39px);margin-bottom:8px}
+.hero-tagline{font-size:20px!important;margin-bottom:13px!important}
+.hero-copy>p:not(.hero-tagline){max-width:820px}
+.hero-copy>p a{color:#536b46;text-decoration:underline;text-decoration-color:#c4cdbb;text-underline-offset:3px}
+.hero-copy>p a:hover{color:#2e4529}
+.hero-actions{gap:9px 16px}
+.trust{margin-bottom:0}
+#populair{margin-top:0}
+.shipping-note{margin:5px 0 38px;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);text-align:center;color:#59664f;font-size:12px;letter-spacing:.25px}
+.product-img{background:#fff;border:0;padding:7px}
+.product-img img{mix-blend-mode:normal}
+.product .buy{border-bottom:0;text-decoration:underline;text-underline-offset:3px}
+.section-head{border-bottom:1px solid #dcded5}
+.mega-info{min-width:540px;grid-template-columns:repeat(3,minmax(150px,1fr));gap:0 12px;padding:13px}
+.mega-column{display:flex;flex-direction:column;align-items:stretch}
+.mega-column strong{padding:9px 12px;color:#425b3e;font:16px Georgia,'Times New Roman',serif}
+.mega-column a{border-bottom:1px solid #f0efe9}
+@media(max-width:850px){
+ .hero{padding:24px 4px 21px}
+ .trust{display:flex;justify-content:flex-start;gap:7px 10px;padding:12px 0 15px;font-size:10px}
+ .trust span+span:before{margin-right:10px}
+ .banner{margin-bottom:28px;padding:12px 10px;font-size:9px;line-height:1.7}
+ .shipping-note{margin:0 0 29px}
+ .mega-info{min-width:0;grid-template-columns:1fr}
+ .mega-column strong{padding:10px 0 5px}
+}
