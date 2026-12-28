@@ -25,6 +25,9 @@ for (const file of scripts) {
 }
 
 assert.match(html, /assets\/css\/main\.css/, 'HTML must load the stylesheet entry point');
+assert.match(html, /assets\/css\/visual-fidelity\.css/, 'HTML must load the storefront visual reconstruction stylesheet');
+assert.ok(existsSync(resolve(root, 'assets/css/visual-fidelity.css')), 'Missing visual reconstruction stylesheet');
+assert.match(read('assets/css/visual-fidelity.css'), /\.hero-art\{display:none!important\}/, 'Placeholder hero artwork must stay hidden');
 assert.doesNotMatch(html, /<iframe\b/i, 'The storefront must not be an iframe');
 assert.doesNotMatch(html, /http-equiv\s*=\s*["']refresh/i, 'The storefront must not use a meta refresh');
 assert.match(read('assets/js/products.js'), /const href='\?product='/, 'Featured products must link to local product routes');
