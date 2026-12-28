@@ -285,7 +285,7 @@ if(categoryKey)showCategory(categoryKey);else if(productKey)showProduct(productK
 <div class="cart-foot"><div class="cart-total"><span>Subtotaal</span><strong id="cartTotal">€0,00</strong></div><div class="cart-shipping" id="cartShipping">Gratis verzending vanaf € 55</div><button class="cart-checkout" id="checkoutDemo">Verder naar afrekenen</button><p class="cart-disclaimer">Dit is een zelfstandige front-end nabouw. De oorspronkelijke betaal- en bestelverwerking is niet gekoppeld.</p></div>
 </aside><div class="toast" id="toast" role="status"></div><script>
 (function(){
- const $=(s,r=document)=>r.querySelector(s), $=(s,r=document)=>[...r.querySelectorAll(s)];
+ const $=(s,r=document)=>r.querySelector(s), all=(s,r=document)=>[...r.querySelectorAll(s)];
  const euro=n=>'€'+Number(n||0).toFixed(2).replace('.',',');
  const parsePrice=t=>Number(String(t||'').replace(/[^0-9,]/g,'').replace(',','.'))||0;
  let cart=[];try{cart=JSON.parse(localStorage.getItem('vindoc-cart')||'[]')}catch(e){}
@@ -312,15 +312,15 @@ if(categoryKey)showCategory(categoryKey);else if(productKey)showProduct(productK
  const input=$('#search'),searchWrap=$('.search');
  if(input&&searchWrap){
   const results=document.createElement('div');results.className='search-results';results.id='searchResults';searchWrap.appendChild(results);
-  function collect(){const map=new Map();$('.product').forEach(card=>{const name=$('h3',card)?.textContent?.trim();if(!name)return;const price=parsePrice($('.price',card)?.textContent);const href=$('a',card)?.getAttribute('href')||'#';map.set(name,{name,price,href})});return [...map.values()]}
+  function collect(){const map=new Map();all('.product').forEach(card=>{const name=$('h3',card)?.textContent?.trim();if(!name)return;const price=parsePrice($('.price',card)?.textContent);const href=$('a',card)?.getAttribute('href')||'#';map.set(name,{name,price,href})});return [...map.values()]}
   function update(){const q=input.value.trim().toLocaleLowerCase('nl');if(q.length<2){results.classList.remove('open');return}const found=collect().filter(p=>p.name.toLocaleLowerCase('nl').includes(q)).slice(0,9);results.innerHTML=found.length?found.map(p=>'<a class="search-result" href="'+esc(p.href)+'"><span>'+esc(p.name)+'</span><small>'+euro(p.price)+'</small></a>').join(''):'<div class="search-result">Geen producten gevonden in deze selectie</div>';results.classList.add('open')}
   input.addEventListener('input',update);input.addEventListener('focus',update);document.addEventListener('click',e=>{if(!searchWrap.contains(e.target))results.classList.remove('open')});
   input.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();update();const first=$('.search-result[href]',results);if(first)location.href=first.href}});
  }
  function applyFilters(){
   const panel=$('.filters');if(!panel)return;
-  const selected=$('.filter-group',panel).map(group=>({values:$('input:checked',group).map(x=>x.parentElement.textContent.trim())})).filter(g=>g.values.length);
-  const cards=$('.route-products .product');let visible=0;
+  const selected=all('.filter-group',panel).map(group=>({values:$('input:checked',group).map(x=>x.parentElement.textContent.trim())})).filter(g=>g.values.length);
+  const cards=all('.route-products .product');let visible=0;
   cards.forEach(card=>{const text=card.textContent.toLocaleLowerCase('nl');const matches=selected.every(group=>group.values.some(v=>text.includes(v.toLocaleLowerCase('nl'))));card.style.display=matches?'':'none';if(matches)visible++});
   const count=$('.listing-top span');if(count)count.textContent=visible+' producten';
   let empty=$('.route-products .no-results');if(!visible&&!empty){empty=document.createElement('div');empty.className='no-results';empty.textContent='Geen producten gevonden met deze filters';$('.route-products')?.appendChild(empty)}else if(visible&&empty)empty.remove();
@@ -329,11 +329,11 @@ if(categoryKey)showCategory(categoryKey);else if(productKey)showProduct(productK
  document.addEventListener('click',e=>{if(e.target.closest('.filters button'))setTimeout(applyFilters,0)});
  document.addEventListener('change',e=>{
   if(!e.target.matches('#sort'))return;const grid=$('#routeProducts');if(!grid)return;
-  const cards=$('.product',grid),mode=e.target.value;
+  const cards=all('.product',grid),mode=e.target.value;
   cards.sort((a,b)=>{const an=$('h3',a)?.textContent||'',bn=$('h3',b)?.textContent||'',ap=parsePrice($('.price',a)?.textContent),bp=parsePrice($('.price',b)?.textContent);if(mode==='Naam A - Z')return an.localeCompare(bn,'nl');if(mode==='Naam Z - A')return bn.localeCompare(an,'nl');if(mode==='Prijs Laag > Hoog')return ap-bp;if(mode==='Prijs Hoog < Laag')return bp-ap;return 0});
   cards.forEach(c=>grid.appendChild(c));applyFilters();
  });
- const menu=$('#menuToggle'),nav=$('#nav');if(menu&&nav){menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));menu.textContent=open?'×':'☰'});nav.addEventListener('click',e=>{if(e.target.closest('a')){nav.classList.remove('open');menu.textContent='☰';menu.setAttribute('aria-expanded','false')}})}
+ const menu=$('#menuToggle'),nav=$('#nav');if(menu&&nav){nav.addEventListener('click',e=>{if(e.target.closest('a')){nav.classList.remove('open');menu.textContent='☰';menu.setAttribute('aria-expanded','false')}})}
 })();
 </script>
 </body></html>
