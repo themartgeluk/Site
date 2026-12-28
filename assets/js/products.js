@@ -18,7 +18,7 @@ function render(list,target){
  el.innerHTML=list.map(p=>{
   const href='?product='+encodeURIComponent(p.key||productSlug(p.name));
   const image=p.img?'<img loading="lazy" src="'+p.img+'" alt="'+p.name+'">':'<div class="placeholder">VIN D’OC<br>PUUR NATUUR</div>';
-  return '<article class="product"><a href="'+href+'"><div class="product-img">'+image+'</div><h3>'+p.name+'</h3></a><div class="price">'+(p.old?'<s>'+p.old+'</s> &nbsp;':'')+p.price+'</div><a class="buy" href="'+href+'" >Bestel nu direct</a></article>';
+  return '<article class="product"><a class="product-visual-link" href="'+href+'"><div class="product-img">'+image+'</div><span class="product-favorite" aria-hidden="true">♡</span><h3>'+p.name+'</h3></a><div class="product-rating" aria-label="Nog geen beoordelingen">★★★★★</div><div class="price">'+(p.old?'<s>'+p.old+'</s> &nbsp;':'')+p.price+'</div><a class="buy" href="'+href+'">Bestel nu direct</a></article>';
  }).join('');
 }
 render(products.filter(p=>p.section==='popular'),'popular');
