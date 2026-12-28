@@ -14,6 +14,7 @@ A standalone, multi-file front-end recreation of the Vin d'Oc Puur Natuur storef
 - `assets/js/catalog.js` — main product catalogue data
 - `assets/js/categories.js` — category taxonomy and subcategory matching
 - `assets/js/product-details.js` — detailed product copy, models, brands and product metadata
+- `assets/js/catalog-extended.js` — additional verified DIY, No Plastic / Onderweg and In Huis catalogue entries and category matching
 - `assets/js/store.js` — category, search, product detail and information-page rendering
 - `assets/js/ui.js` — cart drawer, search suggestions and shared interface behaviour
 - `tests/smoke-check.mjs` — structural and syntax checks
