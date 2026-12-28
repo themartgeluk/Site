@@ -30,7 +30,7 @@ const catalog=[
 {name:'Marius Fabre - zwarte zeep - liter fles',price:'€14,95',cat:'natuurlijke-zeep'},
 {name:'Marius Fabre - Zwarte zeep in een handpomp',price:'€15,50',cat:'natuurlijke-zeep'},
 {name:'Najel vloeibare Aleppozeep 20% laurierolie – pompfles 500 ml',price:'€12,99',cat:'natuurlijke-zeep',url:'https://vindocpuurnatuur.nl/najel-vloeibare-aleppozeep-20-laurier-500ml'},
-...products.map(p=>({name:p.name,price:p.price,old:p.old,url:p.url,cat:p.section==='new'?'nieuw':p.section==='sale'?'sale':/waspoeder|wasmiddel|was.?machine|theelicht/i.test(p.name)?'in-huis':/lavendelolie|etherische olie/i.test(p.name)?'zelfzorg':/aleppozeep|aleppo zeep|zeep/i.test(p.name)?'natuurlijke-zeep':/haar|shampoo|mousse/i.test(p.name)?'haarverzorging':'in-huis',img:p.img}))
+...products.map(p=>({name:p.name,key:p.key,price:p.price,old:p.old,url:p.url,cat:p.section==='new'?'nieuw':p.section==='sale'?'sale':/waspoeder|wasmiddel|was.?machine|theelicht/i.test(p.name)?'in-huis':/lavendelolie|etherische olie/i.test(p.name)?'zelfzorg':/aleppozeep|aleppo zeep|zeep/i.test(p.name)?'natuurlijke-zeep':/haar|shampoo|mousse/i.test(p.name)?'haarverzorging':'in-huis',img:p.img}))
 ];
 function slug(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}
 function productHref(name){const found=homeProducts.find(x=>x[0]===name);return found?'?product='+found[2]:'?product='+slug(name)}
@@ -47,32 +47,40 @@ if(!list.length && key==='nieuw')list=catalog.filter(p=>p.cat==='nieuw');
 if(!list.length && key==='sale')list=catalog.filter(p=>p.cat==='sale');const pageSize=24;const page=Math.max(1,Number(params.get('page'))||1);const pageCount=Math.max(1,Math.ceil(list.length/pageSize));const pageItems=list.slice((page-1)*pageSize,page*pageSize);routeView.innerHTML='<div class="crumb"><a href="./">Home</a> &gt; '+c.title+'</div><h1>'+c.title+'</h1><p class="route-intro">'+c.intro+'</p>'+(c.subs.length?'<div class="feature-grid">'+c.subs.map(s=>'<a class="feature" href="?category='+slug(s)+'"><h3>'+s+'</h3><span>Bekijk →</span></a>').join('')+'</div>':'')+(key==='persoonlijke-verzorging'?'<section class="category-editorial"><h2>Natuurlijke persoonlijke verzorging — van hoofd tot teen</h2><p>Persoonlijke verzorging is iets wat je elke dag doet, vaak op de automatische piloot. Tandenpoetsen, douchen, huid insmeren, scheren — het zijn kleine routines die samen bepalen waarmee je lichaam dagelijks in contact komt. En dat is precies de reden waarom de keuze voor de juiste producten er toe doet.</p><p>Bij Vin d\'Oc Puur Natuur is dat de basis van ons assortiment: producten die goed werken, gemaakt zijn van eerlijke ingrediënten en geen onnodige rommel bevatten. Van gezichtsverzorging en lichaamsverzorging tot mondverzorging, handen en voeten, scheren, scrubben en zonbescherming.</p><h3>Wat maakt onze producten anders?</h3><p>De merken die we voeren — zoals Aphrodite, Eco Cosmetics, HappySoaps, FairSquared, Aromaesti, Fushi, Twinkel Naturals, Ben &amp; Anna, Smyle en The Humble Co. — delen de overtuiging dat verzorgingsproducten goed moeten werken en bewust gemaakt moeten zijn. Veel producten hebben minder plastic, navulbare verpakkingen of biologisch afbreekbare ingrediënten.</p><h3>Een compleet aanbod voor elke routine</h3><p>Voor je gezicht vind je reinigingsbars, gezichtsoliën, dag- en nachtcrèmes en make-upreinigers. Voor je lichaam zijn er bodylotions, body butters, lichaamsoliën, bodybars en deodorants. Ook vind je producten voor mondverzorging, handen en voeten, scheren en zonbescherming.</p><h3>Ook voor baby’s en kinderen</h3><p>Een aparte subcategorie is gewijd aan baby’s en jonge kinderen, met producten voor de extra gevoelige huid: zachte shampoos, milde wasgels, bodylotions en zonbescherming.</p><h3>Minder verpakkingsafval</h3><p>Een rode draad door ons assortiment is de keuze voor vaste producten — shampoo bars, conditioner bars, bodybars, shaving bars en tandpastatabletten. Vaste producten bevatten geen water, waardoor de verpakking kleiner en lichter kan zijn.</p><h3>Veelgestelde vragen</h3><details><summary>Zijn natuurlijke producten geschikt voor een gevoelige huid?</summary><p>Lees altijd de ingrediëntenlijst. Ook plantaardige ingrediënten kunnen allergenen bevatten. Test bij twijfel eerst een kleine hoeveelheid.</p></details><details><summary>Zijn alle producten biologisch gecertificeerd?</summary><p>Nee, niet allemaal. Een deel is gecertificeerd biologisch; bij andere producten ligt de nadruk op natuurlijke ingrediënten. De productpagina geeft hierover meer informatie.</p></details><details><summary>Zijn vaste producten moeilijker in gebruik?</summary><p>Na een korte gewenningsperiode zijn shampoo bars, bodybars en shaving bars eenvoudig te gebruiken. Je hebt vaak minder product per wasbeurt nodig.</p></details><details><summary>Leveren jullie in heel Nederland?</summary><p>Ja, we verzenden door heel Nederland. Afhalen in Sint Philipsland of Tholen is ook mogelijk. Bekijk de verzendpagina voor de actuele voorwaarden.</p></details></section>':'')+'<div class="category-layout"><aside class="filters"><h3>Filter</h3>'+[['Haartype','Gevoelig','Roos','Gekleurd haar','Alle haartypes'],['Vorm','Bar','Vloeibaar'],['Toepassing verzorging','Gezicht','Lichaam','Mond','Handen en voeten','Scheren','Zonbescherming','Baby & kinderen','Bruisballen'],['Huidtype','Droog','Vet','Gevoelig','Alle huidtypen'],['Zeepsoort','Aleppo zeep','Ezelinnenmelkzeep','Savon de Marseille','Olijfzeep','Zeezoutzeep','Scrubzeep','Scheerzeep'],['Toepassing huishouden','Wassen','Afwassen','Schoonmaken'],['Type (eten & drinken)','Streekproducten'],['Kenmerken','Plasticvrij'],['Merk','6 sensi','AW Earth','Agnes en Cat','Amazinc','Anae','Aphrodite','Aromaesti','Attitude','Beauty Made Easy','Bell Argan','Ben&Anna','Benecos','Biobrush','Bon Sens','Cadeau','Calendula Care','Chinchilla','Croll & Denecke','Denttabs','Dutch Soap Company','Eco cosmetics','EcoSavers','El Melaki','Fair Squared','Funky Soap Shop','Fushi','Green Goose','HappySoaps','INCIA','Imse Vimse','Jean Carol','Kaerel','La Florentina','Lamazuna','Loofco','Macrovita Olive-elia','Maison du Laurier','Marcels Greensoap','Marius Fabre','Memo','Moulin des Senteurs','Mythos Aloe','Najel','Naturaequa','Nature Bar','Naïf care','Noox City Kids','Oceonics','Oecolife','Oliveway','Ooh de zeê','PHB Ethical beauty','Pure Naturals','Rebel Care','Saules Fabrika','Savon de Marseille','Skoon','Smyle','Speick','Tadé','The Eco Gang','The Humble Co.','Werfzeep','Zeep en geur boetiek','nuud','van Toen']].map(g=>'<div class="filter-group"><strong>'+g[0]+'</strong>'+g.slice(1).map(v=>'<label><input type="checkbox"> '+v+'</label>').join('')+'</div>').join('')+'<button onclick="document.querySelectorAll(\'.filters input\').forEach(x=>x.checked=false)" style="border:0;background:none;text-decoration:underline;font-size:12px;cursor:pointer">Reset</button></aside><div><div class="listing-top"><span>'+list.length+' producten</span><select id="sort"><option>Standaard</option><option>Nieuwste eerst</option><option>Oudste eerst</option><option>Naam A - Z</option><option>Naam Z - A</option><option>Prijs Laag &gt; Hoog</option><option>Prijs Hoog &lt; Laag</option><option>Hoogste beoordeling</option><option>Laagste beoordeling</option><option>Model A - Z</option></select></div><div class="route-products" id="routeProducts">'+pageItems.map(card).join('')+'</div>'+(pageCount>1?'<nav class="pagination" aria-label="Productpagina’s">'+Array.from({length:pageCount},(_,i)=>'<a '+(i+1===page?'aria-current="page"':'')+' href="?category='+key+'&page='+(i+1)+'">'+(i+1)+'</a>').join('')+'</nav>':'')+(list.length?'':'<p class="no-results">Er staan momenteel geen producten in deze categorie.</p>')+'</div></div>';routeView.classList.add('active');document.querySelectorAll('main>section,main>.banner,main>.trust').forEach(x=>x.style.display='none');document.getElementById('sort').addEventListener('change',e=>{let sorted=[...list];const v=e.target.value;if(v==='Naam A - Z')sorted.sort((a,b)=>a.name.localeCompare(b.name));else if(v==='Prijs Laag > Hoog')sorted.sort((a,b)=>parseFloat(a.price.replace('€','').replace(',','.'))-parseFloat(b.price.replace('€','').replace(',','.')));else if(v==='Prijs Hoog < Laag')sorted.sort((a,b)=>parseFloat(b.price.replace('€','').replace(',','.'))-parseFloat(a.price.replace('€','').replace(',','.')));routeView.querySelector('#routeProducts').innerHTML=sorted.slice((page-1)*pageSize,page*pageSize).map(card).join('')});
 function applyCategoryFilters(){
  const groups=[...routeView.querySelectorAll('.filter-group')];
+ const normalize=value=>String(value||'').toLocaleLowerCase('nl').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+ const detailsFor=product=>Object.values(details).find(item=>item.name===product.name)||details[slug(product.name)]||{};
  let filtered=list.filter(product=>{
-  const name=product.name.toLowerCase();
+  const detail=detailsFor(product);
+  const name=normalize(product.name);
+  const brand=normalize(product.brand||detail.brand||'');
+  const description=normalize([detail.desc,detail.sub,detail.model].filter(Boolean).join(' '));
+  const haystack=[name,brand,description].join(' ');
   return groups.every(group=>{
-   const values=[...group.querySelectorAll('input:checked')].map(x=>x.parentElement.textContent.trim().toLowerCase());
+   const title=normalize(group.querySelector('strong')?.textContent);
+   const values=[...group.querySelectorAll('input:checked')].map(input=>normalize(input.parentElement.textContent));
    if(!values.length)return true;
    return values.some(value=>{
-    if(value==='bar')return name.includes('bar')||name.includes('tablet');
-    if(value==='vloeibaar')return name.includes('vloeibaar')||name.includes('liquid');
-    if(value==='plasticvrij')return name.includes('plasticvrij')||name.includes('plastic-vrij')||name.includes('navul')||name.includes('bamboe')||name.includes('bar')||name.includes('tablet');
-    if(value==='gezicht')return name.includes('face')||name.includes('gezicht')||name.includes('reiniger')||name.includes('lippen');
-    if(value==='lichaam')return name.includes('body')||name.includes('deodorant')||name.includes('olie')||name.includes('zeep')||name.includes('douche');
-    if(value==='mond')return name.includes('tand')||name.includes('mond');
-    if(value==='handen en voeten')return name.includes('hand')||name.includes('voet');
-    if(value==='scheren')return name.includes('shav')||name.includes('scheer');
-    if(value==='zonbescherming')return name.includes('zon')||name.includes('spf')||name.includes('sun');
-    if(value==='baby & kinderen')return name.includes('baby')||name.includes('kind')||name.includes('kids');
-    if(value==='wassen')return name.includes('was')||name.includes('wasmiddel');
-    if(value==='afwassen')return name.includes('afwas')||name.includes('vaat');
-    if(value==='schoonmaken')return name.includes('schoon')||name.includes('reiniger');
-    if(value==='streekproducten')return name.includes('zeeuw')||name.includes('streek');
-    return name.includes(value);
+    if(title==='merk')return brand.includes(value)||name.includes(value);
+    if(value==='bar')return / bar | tablet /.test(' '+haystack+' ');
+    if(value==='vloeibaar')return /vloeibaar|liquid/.test(haystack);
+    if(value==='plasticvrij')return /plasticvrij|plastic vrij|herbruikbaar|navul|bamboe|bar|tablet|bijenwasdoek/.test(haystack);
+    if(value==='gezicht')return /face|gezicht|reiniger|lippen/.test(haystack);
+    if(value==='lichaam')return /body|deodorant|olie|zeep|douche/.test(haystack);
+    if(value==='mond')return /tand|mond|lippenbalsem/.test(haystack);
+    if(value==='handen en voeten')return /hand|voet/.test(haystack);
+    if(value==='scheren')return /shav|scheer|baard/.test(haystack);
+    if(value==='zonbescherming')return /zon|spf|sun/.test(haystack);
+    if(value==='baby & kinderen')return /baby|kind|kids|romper/.test(haystack);
+    if(value==='wassen')return /was|wasmiddel|waspoeder/.test(haystack);
+    if(value==='afwassen')return /afwas|vaat|dish/.test(haystack);
+    if(value==='schoonmaken')return /schoon|reiniger|cleaner/.test(haystack);
+    if(value==='streekproducten')return /zeeuw|streek|zeeland/.test(haystack);
+    return haystack.includes(value);
    });
   });
  });
- const mode=routeView.querySelector('#sort').value;
- const priceOf=p=>Number((p.price||'').replace(/[^0-9,]/g,'').replace(',','.'))||0;
+ const mode=routeView.querySelector('#sort')?.value;
+ const priceOf=product=>Number((product.price||'').replace(/[^0-9,]/g,'').replace(',','.'))||0;
  if(mode==='Naam A - Z')filtered.sort((a,b)=>a.name.localeCompare(b.name,'nl'));
  if(mode==='Naam Z - A')filtered.sort((a,b)=>b.name.localeCompare(a.name,'nl'));
  if(mode==='Prijs Laag > Hoog')filtered.sort((a,b)=>priceOf(a)-priceOf(b));
@@ -83,7 +91,7 @@ function applyCategoryFilters(){
  let pager=routeView.querySelector('.pagination');
  if(!pager){pager=document.createElement('nav');pager.className='pagination';pager.setAttribute('aria-label','Productpagina’s');grid.after(pager);}
  const pages=Math.ceil(filtered.length/pageSize);
- pager.innerHTML=pages>1?Array.from({length:pages},(_,i)=>'<a href="?category='+key+'&page='+(i+1)+'">'+(i+1)+'</a>').join(''):'';
+ pager.innerHTML=pages>1?Array.from({length:pages},(_,i)=>'<a href="?category='+encodeURIComponent(key)+'&page='+(i+1)+'">'+(i+1)+'</a>').join(''):'';
  pager.style.display=pages>1?'flex':'none';
  let empty=routeView.querySelector('.no-results');
  if(filtered.length===0&&!empty){empty=document.createElement('p');empty.className='no-results';empty.textContent='Geen producten gevonden met deze filters.';grid.after(empty);}
