@@ -469,6 +469,34 @@ catalog.push(
 {name:'Macrovita Olive-elia Body Butter met Kokosolie',price:'€15,95',cat:'persoonlijke-verzorging'}
 );
 
+
+catalog.push(
+{name:'Macrovita Olive-elia Cracked Skin Cream (ureum crème) voor droge plekken',price:'€12,95',cat:'persoonlijke-verzorging'},
+{name:'Macrovita Olive-elia Cracked Skin Cream 50ml',price:'€7,95',cat:'persoonlijke-verzorging'},
+{name:'Macrovita Olive-elia Body butter natural olijfolie',price:'€16,95',cat:'persoonlijke-verzorging'},
+{name:'Maison du Laurier - Aleppozeep 35% laurier',price:'€8,50',cat:'natuurlijke-zeep'},
+{name:'Maison du Laurier Aleppozeep 20% laurier',price:'€6,95',cat:'natuurlijke-zeep'},
+{name:'Maison du Laurier Aleppozeep 55% Laurierbesolie',price:'€11,50',cat:'natuurlijke-zeep'},
+{name:'Maison du Laurier, Aleppozeep met 40 % laurierbesolie',price:'€9,75',cat:'natuurlijke-zeep'},
+{name:'Make-up pads wasbaar 10st in box',price:'€12,75',cat:'persoonlijke-verzorging'},
+{name:'Make-up verwijder pads 10st.',price:'€9,95',cat:'persoonlijke-verzorging'},
+{name:'Marcels Greensoap - Deodorant Argan en Oudh',price:'€5,99',cat:'persoonlijke-verzorging'},
+{name:'Marcels Greensoap - Deodorant Tonka en Muguet',price:'€6,75',cat:'persoonlijke-verzorging',stock:false},
+{name:'Marcels Greensoap - Deodorant Vanille en Kersenbloesem',price:'€6,75',cat:'persoonlijke-verzorging'},
+{name:'Marcels Greensoap - Handzeep Argan & Oudh',price:'€5,00',cat:'persoonlijke-verzorging'},
+{name:'Marcels Greensoap - Handzeep Argan en Oudh navulling',price:'€4,95',cat:'persoonlijke-verzorging'},
+{name:'Marcels Greensoap - Handzeep Lavendel en Rozemarijn',price:'€5,00',cat:'persoonlijke-verzorging',stock:false},
+{name:'Marcels Greensoap - Handzeep Patchouli en Cranberry navul',price:'€4,50',cat:'persoonlijke-verzorging'},
+{name:'Marcels Greensoap - Handzeep Sandelhout en Kardemom 500 ml Navulzak',price:'€4,95',cat:'persoonlijke-verzorging'},
+{name:'Marcels Greensoap - Handzeep sinaasappel en Jasmijn navul',price:'€4,95',cat:'persoonlijke-verzorging'},
+{name:'Marcels Greensoap - Handzeep Tonka en Muguet navul',price:'€4,50',cat:'persoonlijke-verzorging'},
+{name:'Marius Fabre - Gastenzeepje Eglantine 20 gr',price:'€1,50',cat:'natuurlijke-zeep'},
+{name:'Marius Fabre - Gastenzeepje Lavande 20 gr',price:'€1,50',cat:'natuurlijke-zeep'},
+{name:'Marius Fabre - Gastenzeepje Miel 20 gr',price:'€1,50',cat:'natuurlijke-zeep'},
+{name:'Marius Fabre - Gastenzeepje Verveine 20 gr',price:'€1,50',cat:'natuurlijke-zeep'},
+{name:'Marius Fabre - Savon de Marseille met olijfolie - ovaal',price:'€7,95',cat:'natuurlijke-zeep'}
+);
+
 const navMap={'Persoonlijke Verzorging':'persoonlijke-verzorging','Haarverzorging':'haarverzorging','Natuurlijke zeep':'natuurlijke-zeep','No plastic':'no-plastic','Cadeaus':'cadeaus','In Huis':'in-huis','Eten & Drinken':'eten-drinken','Zelfzorg':'zelfzorg','DIY':'diy','Nieuw':'nieuw','Sale':'sale'};
 document.querySelectorAll('.nav a').forEach(a=>{const key=navMap[a.textContent.trim()];if(key)a.href='?category='+key});
 document.querySelectorAll('.feature-grid a').forEach(a=>{const t=a.querySelector('h3')?.textContent.trim();if(t&&navMap[t])a.href='?category='+navMap[t]});
