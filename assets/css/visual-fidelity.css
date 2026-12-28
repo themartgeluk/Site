@@ -39,7 +39,6 @@ h1,h2,h3{font-family:var(--serif);font-weight:400}
 .mega-column strong{padding:9px 12px;color:var(--green);font:16px var(--serif)}
 main{max-width:1280px;margin:auto;padding:0 28px}
 .hero{display:block;min-height:0;margin:20px 0 0;padding:38px 28px 34px;background:#f5f5ef;border:0;overflow:visible;text-align:center}
-.hero-art{display:none!important}
 .hero-copy{display:block;max-width:880px;margin:0 auto;padding:0}
 .hero-copy h1{max-width:none;margin:0 0 8px;color:#354531;font:400 clamp(31px,3.3vw,42px)/1.15 var(--serif);letter-spacing:0}
 .hero-tagline{margin:0 0 15px!important;color:#687b5d!important;font:italic 21px/1.35 var(--serif)!important}
