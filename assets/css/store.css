@@ -8,3 +8,5 @@
 .route-view .filters{position:sticky;top:15px}
 .route-view .listing-top select{min-width:190px}
 @media(max-width:850px){.route-view .feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.route-view .filters{position:static}}
+
+.detail-old-price{font-size:15px;color:#8b8d84;text-decoration:line-through;margin-right:8px;vertical-align:middle}.detail-price{font-size:25px;font-weight:500}.detail-buy button:hover{background:#344a32}.detail-photo{background:#f7f6f1}
