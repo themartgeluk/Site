@@ -21,7 +21,7 @@
  $('#cartOpen').addEventListener('click',openCart);$('#cartClose').addEventListener('click',closeCart);backdrop.addEventListener('click',closeCart);
  document.addEventListener('keydown',e=>{if(e.key==='Escape')closeCart()});
  items.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;let i=Number(b.dataset.cartMinus??b.dataset.cartPlus??b.dataset.cartRemove);if(!Number.isInteger(i)||!cart[i])return;if(b.dataset.cartRemove!==undefined)cart.splice(i,1);else if(b.dataset.cartMinus!==undefined)cart[i].qty=Math.max(1,cart[i].qty-1);else cart[i].qty++;persist();renderCart()});
- document.addEventListener('click',e=>{const b=e.target.closest('#addCart');if(!b)return;const name=$('.detail-info h1')?.textContent?.trim();const price=parsePrice($('.detail-price')?.textContent);const qty=Math.max(1,Number($('.detail-buy input')?.value)||1);if(name&&price){add(name,price,qty);openCart()}});
+ document.addEventListener('click',e=>{const b=e.target.closest('#addCart');if(!b)return;const name=$('.detail-info h1')?.textContent?.trim();const price=parsePrice($('.current-price')?.textContent||$('.detail-price')?.textContent);const qty=Math.max(1,Number($('.detail-buy input')?.value)||1);if(name&&price){add(name,price,qty);openCart()}});
  $('#checkoutDemo').addEventListener('click',()=>toast('Afrekenen is nog niet gekoppeld aan de originele webshop'));
  renderCart();
  const input=$('#search'),searchWrap=$('.search');
