@@ -122,3 +122,24 @@
  }
  window.__vinDocExtendedCount=added;
 })();
+/* Exact product-page metadata checked against the live product pages. */
+Object.assign(details,{
+ 'huski-travel-cup-duck-egg-blue':{
+  name:'Huski travel cup Duck Egg Blue',price:'€14,95',model:'travel cup',brand:'Huski Home',delivery:'1-2 werkdagen',points:'15',
+  desc:'Een duurzame reisbeker van Huski Home. Voor deze beker worden rijstschillen hergebruikt als grondstof voor een alternatief voor plastic. De beker heeft een inhoud van 400 ml.',
+  sub:'Dubbelwandig en geïsoleerd: warme dranken blijven minimaal 90 minuten warm en koude dranken langer koel. De beker heeft een lekvrije deksel met antislip en is vrij van melamine, BPA en siliconen.',
+  usage:'Gebruik voor warme of koude dranken. Reinig de beker volgens de aanwijzingen van de fabrikant.'
+ },
+ 'dispenser-voor-fles-van-500ml':{
+  name:'Dispenser voor fles van 500ml',price:'€1,40',model:'pompje voor fles van 500ml',brand:'Fair Squared',delivery:'1-2 werkdagen',points:'1',
+  desc:'Praktische, herbruikbare zeepdispenser voor de glazen fles van 500 ml. De dispenser is het pompje met bijpassende schroefdraad dat op de fles wordt gedraaid.',
+  sub:'Een herbruikbaar pomphulpstuk. Het pompje is van plastic, maar kan opnieuw worden gebruikt zodat je de fles kunt blijven navullen.',
+  usage:'Draai de dispenser op een passende glazen fles van 500 ml en druk op de pomp om de vloeistof te doseren.'
+ },
+ 'attitude-badkamer-en-wc-reiniger-anti-kalk':{
+  name:'Attitude - Badkamer en WC reiniger anti kalk',price:'€5,00',model:'800 ml',brand:'Attitude',delivery:'1-2 werkdagen',points:'5',
+  desc:'Badkamerreiniger van Attitude voor douche- en toiletruimtes. De formule is hypoallergeen en is bedoeld om oppervlakken te reinigen zonder strepen achter te laten.',
+  sub:'Geschikt voor verschillende soorten tegels. De formule bevat geen chloor of fosfaten en gebruikt oppervlakte-actieve stoffen op basis van caprylyl glucoside en myristyl glucoside. Controleer altijd de ingrediënten op de verpakking.',
+  usage:'Spray op het te reinigen oppervlak, volg de aanwijzingen op de verpakking en spoel of neem af zoals aangegeven. Test bij kwetsbare materialen eerst op een onopvallende plek.'
+ }
+});
