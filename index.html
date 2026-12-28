@@ -2,26 +2,93 @@
 <html lang="nl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="refresh" content="0;url=https://vindocpuurnatuur.nl/">
-<title>Vin d'Oc Puur Natuur</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f8f7f1">
+<title>Vin d'Oc Puur Natuur | Natuurlijke verzorgingsproducten</title>
 <style>
-*{box-sizing:border-box}
-html,body{margin:0;min-height:100%;background:#f8f7f1;color:#29352a}
-body{min-height:100svh;display:grid;place-items:center;padding:24px;font:16px/1.6 Arial,sans-serif;text-align:center}
-main{max-width:420px}
-a{display:inline-block;margin-top:16px;padding:13px 22px;background:#425b3e;color:#fff;text-decoration:none}
+:root{--ink:#29352a;--green:#425b3e;--cream:#f8f7f1;--line:#e6e3d9;--muted:#77796f}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#fff;color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+a{color:inherit;text-decoration:none}button,input{font:inherit}.topline{background:#40583d;color:#fff;text-align:center;padding:9px 12px;font-size:11px;letter-spacing:1.5px}
+.header{background:#fff;border-bottom:1px solid var(--line)}.head-inner{max-width:1280px;margin:auto;padding:20px 28px 14px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px}
+.tools{display:flex;align-items:center;gap:20px;font-size:13px}.brand{text-align:center;font-family:Georgia,serif;font-size:30px;letter-spacing:1px;line-height:1}.brand small{display:block;font:10px Arial,sans-serif;letter-spacing:3px;margin-top:8px;color:#777}
+.right{justify-content:flex-end}.iconbtn{border:0;background:none;color:var(--ink);padding:4px;cursor:pointer;font-size:20px}.search{width:100%;max-width:1280px;margin:auto;padding:0 28px 14px}.search input{width:100%;border:1px solid var(--line);padding:11px 14px;font-size:13px;outline:none}
+.nav{max-width:1280px;margin:auto;padding:0 24px;display:flex;align-items:center;justify-content:center;gap:25px;min-height:48px;flex-wrap:wrap;font-size:12px}.nav a{padding:16px 0;white-space:nowrap}.nav a:hover{color:#718368}
+.mobile-menu{display:none;border:0;background:none;font-size:24px;color:var(--ink)}
+main{max-width:1280px;margin:auto;padding:0 28px}
+.hero{margin:28px 0 42px;min-height:420px;background:#e8e9df;display:grid;grid-template-columns:1.05fr .95fr;overflow:hidden}
+.hero-copy{padding:70px 7vw 60px 7%;display:flex;flex-direction:column;justify-content:center}.eyebrow{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#697361;margin-bottom:20px}
+h1,h2,h3{font-family:Georgia,'Times New Roman',serif;font-weight:400}h1{font-size:clamp(38px,5vw,62px);line-height:1.04;margin:0 0 18px;max-width:520px}
+.hero-copy p{font-size:15px;line-height:1.8;max-width:500px;color:#596254;margin:0 0 25px}.primary{display:inline-block;background:var(--green);color:white;padding:15px 25px;font-size:12px;letter-spacing:.5px;width:max-content}.hero-art{background:linear-gradient(140deg,#d9ddcf,#b7c0ad);position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.hero-art:before{content:"";position:absolute;width:68%;height:90%;border-radius:48% 52% 42% 58%;background:radial-gradient(ellipse at 40% 35%,#f0eadc 0 18%,#b5a98e 19% 23%,#788b70 24% 60%,#52664e 61%);transform:rotate(-18deg);filter:saturate(.7)}
+.hero-art:after{content:"PUUR  •  NATUURLIJK";position:absolute;bottom:26px;right:28px;font:11px Arial;letter-spacing:3px;color:#fff}
+.trust{display:flex;justify-content:center;gap:35px;flex-wrap:wrap;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:19px 10px;margin-bottom:55px;font-size:11px;color:#62695e}
+.trust span:before{content:"✓";margin-right:8px;color:var(--green)}
+.section{margin:0 0 58px}.section-head{display:flex;align-items:end;justify-content:space-between;margin-bottom:22px;border-bottom:1px solid var(--line);padding-bottom:13px}.section-head h2{font-size:30px;margin:0}.section-head a{font-size:12px;text-decoration:underline;text-underline-offset:4px}
+.products{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.product{min-width:0}.product-img{aspect-ratio:1/1;background:#f4f3ed;display:flex;align-items:center;justify-content:center;overflow:hidden;margin-bottom:13px}.product-img img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}.product-img .placeholder{font:14px Georgia,serif;color:#9a9d8e;text-align:center;padding:20px}
+.product h3{font:15px/1.45 Arial,sans-serif;margin:0 0 8px;min-height:42px}.price{font-size:14px;margin-bottom:12px}.buy{font-size:11px;color:var(--green);border-bottom:1px solid #9aa38f;padding-bottom:3px}
+.banner{background:#40583d;color:#fff;text-align:center;padding:22px 18px;margin:55px 0;font-size:11px;letter-spacing:1.4px;line-height:1.8}
+.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:60px}.feature{min-height:190px;background:#e9ebe3;padding:28px;display:flex;flex-direction:column;justify-content:end}.feature:nth-child(2){background:#eee9df}.feature:nth-child(3){background:#e5e9e5}.feature h3{font-size:25px;margin:0 0 8px}.feature a{font-size:11px;text-decoration:underline;text-underline-offset:4px}
+footer{background:#f4f3ed;padding:45px 28px 28px}.foot-inner{max-width:1280px;margin:auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:35px}.foot-inner h3{font-size:20px;margin:0 0 14px}.foot-inner p,.foot-inner a{font-size:12px;line-height:2;color:#666d60;display:block}.copyright{max-width:1280px;margin:30px auto 0;border-top:1px solid var(--line);padding-top:18px;color:#777;font-size:10px}
+@media(max-width:850px){.head-inner{grid-template-columns:40px 1fr 40px;padding:14px 16px}.mobile-menu{display:block}.tools.left{display:none}.brand{font-size:24px}.right{gap:7px}.right .login{display:none}.search{padding:0 16px 12px}.nav{display:none}.nav.open{display:flex;flex-direction:column;align-items:stretch;gap:0;padding:8px 20px 16px;border-top:1px solid var(--line)}.nav.open a{padding:10px 0;border-bottom:1px solid #f0eee8}.nav.open a:last-child{border:0}main{padding:0 16px}.hero{grid-template-columns:1fr;margin:18px 0 28px;min-height:0}.hero-copy{padding:38px 26px 34px}.hero-art{min-height:220px;grid-row:1}.hero-art:before{height:115%;width:48%}.hero-art:after{font-size:9px}.trust{gap:12px 20px;padding:15px 4px;margin-bottom:38px;font-size:10px}.section{margin-bottom:42px}.section-head h2{font-size:25px}.products{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px}.product h3{font-size:13px;min-height:0}.feature-grid{grid-template-columns:1fr;gap:10px}.feature{min-height:145px}.foot-inner{grid-template-columns:1fr 1fr;gap:25px}.foot-inner>div:first-child{grid-column:1/-1}}
+@media(max-width:380px){.brand{font-size:21px}.hero-copy{padding:30px 20px}.hero-art{min-height:180px}.trust{justify-content:flex-start}}
 </style>
-<script>
-window.location.replace("https://vindocpuurnatuur.nl/");
-</script>
 </head>
 <body>
+<div class="topline">GRATIS VERZENDING VANAF € 55 &nbsp; · &nbsp; PUUR VOOR JEZELF, GOED VOOR DE WERELD</div>
+<header class="header">
+<div class="head-inner">
+<div class="tools left"><span>⌕</span><span>Zoeken</span></div>
+<button class="mobile-menu" id="menuToggle" aria-label="Menu openen">☰</button>
+<a class="brand" href="#">VIN D'OC<small>PUUR NATUUR</small></a>
+<div class="tools right"><a class="login" href="#account">Inloggen</a><button class="iconbtn" aria-label="Winkelwagen">♧ <small>€0,00</small></button></div>
+</div>
+<div class="search"><input id="search" type="search" placeholder="Waar ben je naar op zoek?"></div>
+<nav class="nav" id="nav">
+<a href="#persoonlijke-verzorging">Persoonlijke Verzorging</a><a href="#haarverzorging">Haarverzorging</a><a href="#natuurlijke-zeep">Natuurlijke zeep</a><a href="#no-plastic">No plastic</a><a href="#cadeaus">Cadeaus</a><a href="#in-huis">In Huis</a><a href="#eten">Eten & Drinken</a><a href="#zelfzorg">Zelfzorg</a><a href="#diy">DIY</a><a href="#nieuw">Nieuw</a><a href="#sale">Sale</a>
+</nav>
+</header>
 <main>
-<h1>Vin d'Oc Puur Natuur</h1>
-<p>Je wordt doorgestuurd naar de webshop…</p>
-<a href="https://vindocpuurnatuur.nl/">Open de webshop</a>
+<section class="hero">
+<div class="hero-copy"><div class="eyebrow">Natuurlijke verzorgingsproducten</div><h1>Puur voor jezelf, goed voor de wereld</h1><p>Genoeg van producten vol chemische troep? In onze webshop vind je natuurlijke huidverzorging, haarverzorging en natuurlijke zeep, maar ook duurzame huishoudartikelen, cadeaus en zelfzorgproducten.</p><a class="primary" href="#populair">ONTDEK DE WEBSHOP</a></div>
+<div class="hero-art" role="img" aria-label="Natuurlijke verzorgingsproducten"></div>
+</section>
+<div class="trust"><span>Veilig betalen</span><span>14 dagen retour</span><span>Handgeselecteerd op eerlijkheid</span><span>Persoonlijk advies</span></div>
+<section class="section" id="populair"><div class="section-head"><h2>Populairste natuurlijke verzorgingsproducten</h2><a href="#producten">Bekijk alles</a></div><div class="products" id="popular"></div></section>
+<div class="banner">GEEN GREENWASHING · ALLEEN PRODUCTEN DIE WIJ ZELF VERTROUWEN · SPAAR BIJ ELKE BESTELLING VOOR GRATIS PRODUCTEN</div>
+<section class="section" id="nieuw"><div class="section-head"><h2>Nieuw in ons assortiment</h2><a href="#producten">Bekijk alles</a></div><div class="products" id="new"></div></section>
+<div class="banner">GRATIS VERZENDING VANAF € 55</div>
+<section class="section" id="sale"><div class="section-head"><h2>Nu extra voordelig — natuurlijke verzorging met korting</h2><a href="#producten">Alle aanbiedingen</a></div><div class="products" id="saleProducts"></div></section>
+<section class="feature-grid">
+<div class="feature" id="persoonlijke-verzorging"><h3>Persoonlijke verzorging</h3><a href="#populair">Ontdek de collectie →</a></div>
+<div class="feature" id="haarverzorging"><h3>Puur haarverzorging</h3><a href="#populair">Ontdek de collectie →</a></div>
+<div class="feature" id="in-huis"><h3>In huis</h3><a href="#populair">Ontdek de collectie →</a></div>
+</section>
 </main>
-</body>
-</html>
+<footer><div class="foot-inner">
+<div><h3>Vin d'Oc Puur Natuur</h3><p>Onze producten zijn puur, effectief en met respect voor mens, dier en natuur gemaakt. Alleen natuurlijke ingrediënten die doen wat ze beloven.</p><p>Persoonlijk advies: info@vindocpuurnatuur.nl</p></div>
+<div><h3>Klantenservice</h3><a href="#contact">Contact</a><a href="#retour">Retourneren</a><a href="#verzending">Verzending</a></div>
+<div><h3>Informatie</h3><a href="#over">Over ons</a><a href="#voorwaarden">Algemene voorwaarden</a><a href="#privacy">Privacy verklaring</a></div>
+<div><h3>Ontdek</h3><a href="#merken">Merken</a><a href="#cadeaus">Cadeaubon</a><a href="#sale">Aanbiedingen</a></div>
+</div><div class="copyright">© Vin d'Oc Puur Natuur</div></footer>
+<script>
+const products=[
+{section:'popular',name:'Supergeconcentreerd waspoeder',price:'€10,30',url:'https://vindocpuurnatuur.nl/la-droguerie-ecologique-supergeconcentreerd-waspoeder',img:'https://vindocpuurnatuur.nl/image/cache/data/ladroguerie/supergeconcentreerd-waspoeder-150x150-png.webp'},
+{section:'popular',name:'Lavendelolie uit de Provence – 100% Puur',price:'€6,50',url:'https://vindocpuurnatuur.nl/lavendelolie-uit-de-provence'},
+{section:'popular',name:'Maison du Laurier Aleppozeep 20% laurier',price:'€6,95',url:'https://vindocpuurnatuur.nl/aleppozeep-20-laurier'},
+{section:'popular',name:'Eco cosmetics - Haarmousse met granaatappel en gojibessen extract',price:'€9,50',url:'https://vindocpuurnatuur.nl/haarmouse-van-eco-cosmetics-met-granaatappel-en-gojibessen'},
+{section:'new',name:'Sonett vloeibaar wasmiddel Color – 1,5 liter voor de bonte was',price:'€8,99',url:'https://vindocpuurnatuur.nl/sonett-wasmiddel-color-1-5-liter'},
+{section:'new',name:'Najel vloeibare Aleppozeep 20% laurierolie – pompfles 500 ml',price:'€12,99',url:'https://vindocpuurnatuur.nl/najel-vloeibare-aleppozeep-20-laurier-500ml'},
+{section:'new',name:'INCIA Droge Huid Crème 60 ml',price:'€14,95',url:'https://vindocpuurnatuur.nl/incia-droge-huid-creme-60-ml'},
+{section:'new',name:'Glazen theelichtjeshouder ø 5 cm',price:'€0,85',url:'https://vindocpuurnatuur.nl/glazen-theelichtjeshouder-5-cm'},
+{section:'sale',name:'Savon de Marseille Vloeibare Zeep Lavendel AOP Bio Ecocert',price:'€9,95',old:'€10,60',url:'#'},
+{section:'sale',name:'Vloeibare zeep Karitéboter en Surgras BIO Ecocert',price:'€11,95',old:'€12,60',url:'#'},
+{section:'sale',name:'Vloeibare Zeep Orange Argan BIO Ecocert',price:'€9,95',old:'€10,60',url:'#'},
+{section:'sale',name:'Vloeibare Zeep Provence Verveine (Verbena) BIO Ecocert',price:'€9,95',old:'€10,60',url:'#'}
+];
+function render(list,target){document.getElementById(target).innerHTML=list.map(p=>'<article class="product"><a href="'+p.url+'"><div class="product-img">'+(p.img?'<img loading="lazy" src="'+p.img+'" alt="'+p.name+'">':'<div class="placeholder">Vin d\'Oc<br>PUUR NATUUR</div>')+'</div><h3>'+p.name+'</h3></a><div class="price">'+(p.old?'<s>'+p.old+'</s> &nbsp;':'')+p.price+'</div><a class="buy" href="'+p.url+'">BEKIJK PRODUCT</a></article>').join('')}
+render(products.filter(p=>p.section==='popular'),'popular');render(products.filter(p=>p.section==='new'),'new');render(products.filter(p=>p.section==='sale'),'saleProducts');
+document.getElementById('menuToggle').addEventListener('click',()=>document.getElementById('nav').classList.toggle('open'));
+document.getElementById('search').addEventListener('input',e=>{const q=e.target.value.toLowerCase();document.querySelectorAll('.product').forEach(el=>el.style.display=el.innerText.toLowerCase().includes(q)?'':'none')});
+</script>
+</body></html>
