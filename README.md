@@ -10,6 +10,7 @@ A standalone, multi-file front-end recreation of the Vin d'Oc Puur Natuur storef
 - `assets/css/store.css` — category and product detail layouts
 - `assets/css/navigation.css` — navigation and editorial sections
 - `assets/css/interactions.css` — cart, search and interactive UI styles
+- `assets/css/visual-fidelity.css` — final storefront-specific visual layer, responsive header, product shelves and original homepage section rhythm
 - `assets/js/products.js` — homepage product shelves and homepage interactions
 - `assets/js/catalog.js` — main product catalogue data
 - `assets/js/categories.js` — category taxonomy and subcategory matching
@@ -37,4 +38,4 @@ Enable GitHub Pages for the `main` branch and repository root. Asset references 
 
 ## Current limitations
 
-This is a front-end recreation, not a connected copy of the original shop platform. Product imagery and some catalogue content remain incomplete. The cart is local/demo-only; checkout, customer accounts, live stock, payment processing, order management, email and customer data require a real backend and authorised service integrations. No payment or order is actually processed by this static site.
+This is a front-end recreation, not a connected copy of the original shop platform. Some original product photography and catalogue content remain incomplete. The homepage structure, header, navigation, product shelves and typography have received a dedicated visual reconstruction pass. The cart is local/demo-only; checkout, customer accounts, live stock, payment processing, order management, email and customer data require a real backend and authorised service integrations. No payment or order is actually processed by this static site.
