@@ -1,0 +1,9 @@
+{
+  "name": "vin-doc-puur-natuur-recreation",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Standalone multi-file storefront recreation",
+  "scripts": {
+    "test": "node tests/smoke-check.mjs"
+  }
+}
