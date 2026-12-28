@@ -497,6 +497,34 @@ catalog.push(
 {name:'Marius Fabre - Savon de Marseille met olijfolie - ovaal',price:'€7,95',cat:'natuurlijke-zeep'}
 );
 
+
+catalog.push(
+{name:'Marseillezeep aan touw (150gr) (72 procent Plantaardige oliën)',price:'€5,90',cat:'natuurlijke-zeep'},
+{name:'Marseillezeep aan touw 150 gr (72% plantaardige oliën)',price:'€5,90',cat:'natuurlijke-zeep',stock:false},
+{name:'Memo - Tissues Recycled Extra Soft 100st.',price:'€4,15',cat:'persoonlijke-verzorging',stock:false},
+{name:'Mesjes voor Safety Razor - 5 stuks',price:'€2,00',cat:'persoonlijke-verzorging'},
+{name:'Mythos Aloë handcrème',price:'€7,95',cat:'persoonlijke-verzorging'},
+{name:'Nagelborstel met Puimsteen',price:'€4,95',cat:'persoonlijke-verzorging'},
+{name:'Naif - Softening body lotion mini verpakking',price:'€1,00',cat:'persoonlijke-verzorging'},
+{name:'Naif Shower Foam Linen',price:'€9,95',cat:'persoonlijke-verzorging'},
+{name:'Naturado en Provence Biologische Voetcrème: Intensief Voedend & Herstellend 40ml',price:'€7,80',cat:'persoonlijke-verzorging'},
+{name:'NatureBar Body Butter - Natuurlijk & Vegan',price:'€12,50',cat:'persoonlijke-verzorging'},
+{name:'Naturiderm au Soufre (met zwavel)',price:'€4,25',cat:'persoonlijke-verzorging'},
+{name:'Natuurlijke Deodorant – Eucalyptus en Lemongrass',price:'€8,95',cat:'persoonlijke-verzorging'},
+{name:'Natuurlijke voetenbalsem',price:'€7,95',cat:'persoonlijke-verzorging'},
+{name:'Navul scheermesjes - 5st.',price:'€2,55',cat:'persoonlijke-verzorging'},
+{name:'Nourishing into the Deep body bar 2 in 1',price:'€7,95',cat:'persoonlijke-verzorging'},
+{name:'Olive Elia Body Butter met Ezelinnenmelk – Intense Hydratatie voor Gevoelige Huid',price:'€16,95',cat:'persoonlijke-verzorging'},
+{name:'Oliveway - Hydraterende en Verzorgende Bodylotion voor de gevoelige huid',price:'€15,50',cat:'persoonlijke-verzorging'},
+{name:'Oorstokjes Oriculi',price:'€4,50',cat:'persoonlijke-verzorging'},
+{name:'Puimsteen in voetvorm',price:'€3,50',cat:'persoonlijke-verzorging'},
+{name:'Rebel Care - Deodorant party in my pits navul 30 ml',price:'€6,50',cat:'persoonlijke-verzorging',stock:false},
+{name:'Rebel Care - Deodorant Party in My Pits Refill 75 ml',price:'€13,75',cat:'persoonlijke-verzorging',stock:false},
+{name:'Rebel Care - Zensei Power deodorant navulling',price:'€6,50',cat:'persoonlijke-verzorging',stock:false},
+{name:'Romper hello World, 3 tot 6 mnd (62-68)',price:'€14,95',cat:'persoonlijke-verzorging'},
+{name:'Rozenbottel Herfstzeep',price:'€8,45',cat:'natuurlijke-zeep'}
+);
+
 const navMap={'Persoonlijke Verzorging':'persoonlijke-verzorging','Haarverzorging':'haarverzorging','Natuurlijke zeep':'natuurlijke-zeep','No plastic':'no-plastic','Cadeaus':'cadeaus','In Huis':'in-huis','Eten & Drinken':'eten-drinken','Zelfzorg':'zelfzorg','DIY':'diy','Nieuw':'nieuw','Sale':'sale'};
 document.querySelectorAll('.nav a').forEach(a=>{const key=navMap[a.textContent.trim()];if(key)a.href='?category='+key});
 document.querySelectorAll('.feature-grid a').forEach(a=>{const t=a.querySelector('h3')?.textContent.trim();if(t&&navMap[t])a.href='?category='+navMap[t]});
