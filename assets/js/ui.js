@@ -26,26 +26,10 @@
  const input=$('#search'),searchWrap=$('.search');
  if(input&&searchWrap){
   const results=document.createElement('div');results.className='search-results';results.id='searchResults';searchWrap.appendChild(results);
-  function collect(){const map=new Map();catalog.forEach(p=>{if(!p.name)return;map.set(p.name,{name:p.name,price:parsePrice(p.price),href:'?product='+slug(p.name)})});return [...map.values()]}
+  function collect(){const map=new Map();catalog.forEach(p=>{if(!p.name)return;map.set(p.name,{name:p.name,price:parsePrice(p.price),href:'?product='+(p.key||slug(p.name))})});return [...map.values()]}
   function update(){const q=input.value.trim().toLocaleLowerCase('nl');if(q.length<2){results.classList.remove('open');return}const found=collect().filter(p=>p.name.toLocaleLowerCase('nl').includes(q)).slice(0,9);results.innerHTML=found.length?found.map(p=>'<a class="search-result" href="'+esc(p.href)+'"><span>'+esc(p.name)+'</span><small>'+euro(p.price)+'</small></a>').join(''):'<div class="search-result">Geen producten gevonden in deze selectie</div>';results.classList.add('open')}
   input.addEventListener('input',update);input.addEventListener('focus',update);document.addEventListener('click',e=>{if(!searchWrap.contains(e.target))results.classList.remove('open')});
   input.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();update();const first=$('.search-result[href]',results);if(first)location.href=first.href}});
  }
- function applyFilters(){
-  const panel=$('.filters');if(!panel)return;
-  const selected=all('.filter-group',panel).map(group=>({values:all('input:checked',group).map(x=>x.parentElement.textContent.trim())})).filter(g=>g.values.length);
-  const cards=all('.route-products .product');let visible=0;
-  cards.forEach(card=>{const text=card.textContent.toLocaleLowerCase('nl');const matches=selected.every(group=>group.values.some(v=>text.includes(v.toLocaleLowerCase('nl'))));card.style.display=matches?'':'none';if(matches)visible++});
-  const count=$('.listing-top span');if(count)count.textContent=visible+' producten';
-  let empty=$('.route-products .no-results');if(!visible&&!empty){empty=document.createElement('div');empty.className='no-results';empty.textContent='Geen producten gevonden met deze filters';$('.route-products')?.appendChild(empty)}else if(visible&&empty)empty.remove();
- }
- document.addEventListener('change',e=>{if(e.target.matches('.filters input[type=checkbox]'))applyFilters()});
- document.addEventListener('click',e=>{if(e.target.closest('.filters button'))setTimeout(applyFilters,0)});
- document.addEventListener('change',e=>{
-  if(!e.target.matches('#sort'))return;const grid=$('#routeProducts');if(!grid)return;
-  const cards=all('.product',grid),mode=e.target.value;
-  cards.sort((a,b)=>{const an=$('h3',a)?.textContent||'',bn=$('h3',b)?.textContent||'',ap=parsePrice($('.price',a)?.textContent),bp=parsePrice($('.price',b)?.textContent);if(mode==='Naam A - Z')return an.localeCompare(bn,'nl');if(mode==='Naam Z - A')return bn.localeCompare(an,'nl');if(mode==='Prijs Laag > Hoog')return ap-bp;if(mode==='Prijs Hoog < Laag')return bp-ap;return 0});
-  cards.forEach(c=>grid.appendChild(c));applyFilters();
- });
  const menu=$('#menuToggle'),nav=$('#nav');if(menu&&nav){nav.addEventListener('click',e=>{if(e.target.closest('a')){nav.classList.remove('open');menu.textContent='☰';menu.setAttribute('aria-expanded','false')}})}
 })();
