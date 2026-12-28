@@ -68,7 +68,12 @@ details.theelicht={...details.theelicht,brand:'Dipam',desc:'Eenvoudige glazen ho
 
 function slug(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}
 function productHref(name){const found=homeProducts.find(x=>x[0]===name);return found?'?product='+found[2]:'?product='+slug(name)}
-function card(p){const href=p.url&&p.url.startsWith('http')?productHref(p.name):productHref(p.name);return '<article class="product"><a href="'+href+'"><div class="product-img">'+(p.img?'<img loading="lazy" src="'+p.img+'" alt="'+p.name+'">':'<div class="placeholder">VIN D\'OC<br>PUUR NATUUR</div>')+'</div><h3>'+p.name+'</h3></a><div class="price">'+(p.old?'<s>'+p.old+'</s> &nbsp;':'')+p.price+'</div>'+(p.stock===false?'<span class="buy">NIET OP VOORRAAD</span>':'<a class="buy" href="'+href+'">BEKIJK PRODUCT</a>')+'</article>'}
+function escapeHTML(value){return String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));}
+function card(p){
+ const href=productHref(p.name),name=escapeHTML(p.name),price=escapeHTML(p.price),old=escapeHTML(p.old||'');
+ const image=p.img?'<img loading="lazy" src="'+escapeHTML(p.img)+'" alt="'+name+'" onerror="this.outerHTML=\'<div class="placeholder">VIN D’OC<br>PUUR NATUUR</div>\'">':'<div class="placeholder">VIN D’OC<br>PUUR NATUUR</div>';
+ return '<article class="product"><a href="'+href+'"><div class="product-img">'+image+'</div><h3>'+name+'</h3></a><div class="price">'+(old?'<s>'+old+'</s> &nbsp;':'')+price+'</div>'+(p.stock===false?'<span class="buy">NIET OP VOORRAAD</span>':'<a class="buy" href="'+href+'">BEKIJK PRODUCT</a>')+'</article>';
+}
 function showCategory(key){const c=categoryData[key]||{title:key, intro:'Bekijk ons assortiment.',subs:[]};let list=catalog.filter(p=>p.cat===key);
 const subcategoryMatch={
 'shampoo-bars':p=>/shampoo bar|shampoobar|shampoo-bar|rhassoul/i.test(p.name),
@@ -167,7 +172,20 @@ sub:'Een verzorgende zeep in vaste vorm.',
 usage:'Maak de zeep nat, laat schuimen op de handen of een washandje en spoel de huid na het wassen af.'
 }
 });
-function showProduct(key){let p=details[key];if(!p){const found=catalog.find(x=>slug(x.name)===key);p=found?{name:found.name,price:found.price,brand:'',model:'',delivery:'1-2 werkdagen',points:'',desc:found.name+'.',sub:'Bekijk de productinformatie.',usage:'Volg de aanwijzingen op de verpakking.',url:'#'}:null}if(!p){showCategory('persoonlijke-verzorging');return}routeView.innerHTML='<div class="crumb"><a href="./">Home</a> &gt; <a href="?category=persoonlijke-verzorging">Webshop</a> &gt; '+p.name+'</div><div class="detail-layout"><div class="detail-photo">'+(p.img?'<img src="'+p.img+'" alt="'+p.name+'">':'<div class="placeholder">VIN D\'OC<br>PUUR NATUUR</div>')+'</div><div class="detail-info"><h1>'+p.name+'</h1><div class="detail-meta">'+(p.model?'Model: '+p.model+' &nbsp; | &nbsp; ':'')+(p.brand?'Merk: '+p.brand:'')+'</div><div class="detail-price">'+p.price+'</div><div class="detail-note">Puur natuur, puur eerlijk. Handgeselecteerd. Zonder gedoe.</div><div class="detail-buy"><input type="number" min="1" value="1" aria-label="Aantal"><button type="button" id="addCart">Bestel nu direct</button></div><div class="detail-benefits">✓ Levertijd: '+p.delivery+'<br>✓ Veilig betalen<br>✓ Elke bestelling met zorg ingepakt<br>✓ '+(p.points?'Aantal Puur Punten: '+p.points:'Spaar Puur Punten bij elke aankoop')+'<br>✓ Vragen? info@vindocpuurnatuur.nl</div></div></div><div class="detail-tabs"><h2>Omschrijving</h2><p>'+p.desc+'</p><h3>Waarom kiezen voor dit product?</h3><p>'+p.sub+'</p><h3>Gebruik</h3><p>'+p.usage+'</p><h3>Verzending</h3><p>Gratis verzending vanaf € 55. Levertijd: '+p.delivery+'.</p></div>';routeView.classList.add('active');document.querySelectorAll('main>section,main>.banner,main>.trust').forEach(x=>x.style.display='none');}
+function showProduct(key){
+ let p=details[key];
+ if(!p){
+  const found=catalog.find(x=>slug(x.name)===key);
+  p=found?{name:found.name,price:found.price,brand:'',model:'',delivery:'1-2 werkdagen',points:'',desc:found.name+'.',sub:'Bekijk de productinformatie.',usage:'Volg de aanwijzingen op de verpakking.',url:'#',img:found.img}:null;
+ }
+ if(!p){showCategory('persoonlijke-verzorging');return;}
+ const safe=(value)=>escapeHTML(value);
+ const name=safe(p.name),brand=safe(p.brand),model=safe(p.model),price=safe(p.price),delivery=safe(p.delivery||'1-2 werkdagen'),points=safe(p.points||'');
+ const photo=p.img?'<img src="'+safe(p.img)+'" alt="'+name+'" onerror="this.outerHTML=\'<div class=&quot;placeholder&quot;>VIN D’OC<br>PUUR NATUUR</div>\'">':'<div class="placeholder">VIN D’OC<br>PUUR NATUUR</div>';
+ routeView.innerHTML='<div class="crumb"><a href="./">Home</a> &gt; <a href="?category=persoonlijke-verzorging">Webshop</a> &gt; '+name+'</div><div class="detail-layout"><div class="detail-photo">'+photo+'</div><div class="detail-info"><h1>'+name+'</h1><div class="detail-meta">'+(model?'Model: '+model+' &nbsp; | &nbsp; ':'')+(brand?'Merk: '+brand:'')+'</div><div class="detail-price">'+price+'</div><div class="detail-note">Puur natuur, puur eerlijk. Handgeselecteerd. Zonder gedoe.</div><div class="detail-buy"><input type="number" min="1" value="1" aria-label="Aantal"><button type="button" id="addCart">Bestel nu direct</button></div><div class="detail-benefits">✓ Levertijd: '+delivery+'<br>✓ Veilig betalen<br>✓ Elke bestelling met zorg ingepakt<br>✓ '+(points?'Aantal Puur Punten: '+points:'Spaar Puur Punten bij elke aankoop')+'<br>✓ Vragen? info@vindocpuurnatuur.nl</div></div></div><div class="detail-tabs"><h2>Omschrijving</h2><p>'+safe(p.desc)+'</p><h3>Waarom kiezen voor dit product?</h3><p>'+safe(p.sub)+'</p><h3>Gebruik</h3><p>'+safe(p.usage)+'</p><h3>Verzending</h3><p>Gratis verzending vanaf € 55. Levertijd: '+delivery+'.</p></div>';
+ routeView.classList.add('active');
+ document.querySelectorAll('main>section,main>.banner,main>.trust').forEach(x=>x.style.display='none');
+}
 Object.assign(categoryData,{
 'bruisballen':{title:'Bruisballen',intro:'Ontdek onze selectie bruisballen binnen het assortiment van Vin d’OC Puur Natuur.',subs:[]},
 'scheren-en-scrubben':{title:'Scheren en Scrubben',intro:'Ontdek onze selectie scheren en scrubben binnen het assortiment van Vin d’OC Puur Natuur.',subs:[]},
