@@ -389,3 +389,19 @@ footer{padding:26px 25px 15px;background:#fff}
  .quick-card{min-height:58px}
  .campaign{min-height:77px}
 }
+
+.category-shortcuts .feature{justify-content:flex-end;min-height:145px;padding:8px 9px 9px}
+.category-shortcuts .feature:before{inset:0;background:linear-gradient(180deg,transparent 42%,#e8e4d8 72%)}
+.category-shortcuts .feature img{position:absolute;inset:4px 5px 35px;width:calc(100% - 10px);height:calc(100% - 40px);object-fit:contain;mix-blend-mode:multiply}
+.category-shortcuts .feature h3,.category-shortcuts .feature span{z-index:2}
+.category-shortcuts .feature h3{font-size:11px}
+.category-shortcuts .feature span{margin-top:4px}
+.brand-strip span:nth-child(2n){font-family:Arial,sans-serif;font-weight:700;letter-spacing:-.7px}
+.brand-strip span:nth-child(3n){font-style:italic;letter-spacing:-.5px}
+.brand-strip span:nth-child(4n){font-weight:700;letter-spacing:1px}
+@media(max-width:850px){
+ .category-shortcuts .feature{min-height:90px;padding:5px 5px 6px}
+ .category-shortcuts .feature img{inset:2px 3px 28px;width:calc(100% - 6px);height:calc(100% - 31px)}
+ .category-shortcuts .feature h3{font-size:8px}
+ .category-shortcuts .feature span{font-size:5px}
+}
