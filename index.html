@@ -441,6 +441,34 @@ catalog.push(
 {name:'HappySoaps - La Vie en Rose Body Wash Bar',price:'€6,99',cat:'persoonlijke-verzorging'}
 );
 
+
+catalog.push(
+{name:'HappySoaps - Shaving bar Apple Cinnamon Spice (Limited Edition)',price:'€9,95',cat:'persoonlijke-verzorging'},
+{name:'HappySoaps - Shaving Bar Powerful Ginger',price:'€8,95',cat:'persoonlijke-verzorging'},
+{name:'HappySoaps - Tea Tree en Pepermunt body bar',price:'€6,95',cat:'persoonlijke-verzorging',stock:false},
+{name:'HappySoaps natuurlijke Deodorant – Sinaasappel',price:'€8,95',cat:'persoonlijke-verzorging'},
+{name:'HappySoaps Wierook en Bergamot body bar',price:'€6,95',cat:'persoonlijke-verzorging'},
+{name:'Incia natuurlijke deodorant: zacht en effectief voor gevoelige huid',price:'€8,99',cat:'persoonlijke-verzorging'},
+{name:'INCIA preventieve en natuurlijke luieruitslag gel',price:'€14,95',cat:'persoonlijke-verzorging',stock:false},
+{name:'INCIA Schuimende Gezichtsreiniger',price:'€16,95',cat:'persoonlijke-verzorging'},
+{name:'Kaerel 100 % natuurlijke scheercrème',price:'€11,00',cat:'persoonlijke-verzorging'},
+{name:'Kaerel deodorant',price:'€9,99',cat:'persoonlijke-verzorging'},
+{name:'Kaerel Shampoo en Douchegel',price:'€9,00',cat:'persoonlijke-verzorging'},
+{name:'Koffie en sinaasappel lichaams- en gezichtsscrub',price:'€12,00',cat:'persoonlijke-verzorging'},
+{name:'Kokosnoot en Limoen body bar',price:'€6,95',cat:'persoonlijke-verzorging',stock:false},
+{name:'La Florentina granaatappel-rode druif olijfzeep',price:'€4,25',cat:'natuurlijke-zeep'},
+{name:'La Florentina, sinaasappel-wilde venkel olijfzeep',price:'€4,25',cat:'natuurlijke-zeep'},
+{name:'Lamazuna - Tandenborstel Navulling Medium - 3st',price:'€7,90',cat:'persoonlijke-verzorging'},
+{name:'Lamazuna - Tandenborstel Rood Soft verwisselbare kop',price:'€5,90',cat:'persoonlijke-verzorging'},
+{name:'Le Bon Sens Marseille Zeep Fleur d’Oranger | Authentieke Franse Zeep',price:'€12,85',cat:'natuurlijke-zeep'},
+{name:'Lip Gloss Tea Rose 100% Pure Organic',price:'€17,00',cat:'persoonlijke-verzorging'},
+{name:'Loofco - Rug scrubber loofah',price:'€5,99',cat:'persoonlijke-verzorging'},
+{name:'Luiercreme Naif miniverpakking',price:'€1,00',cat:'persoonlijke-verzorging'},
+{name:'Macrovita Olive-Elia - Hydro-active cream',price:'€25,95',cat:'persoonlijke-verzorging'},
+{name:'Macrovita Olive-Elia - Verstevigende Ooggel',price:'€24,95',cat:'persoonlijke-verzorging'},
+{name:'Macrovita Olive-elia Body Butter met Kokosolie',price:'€15,95',cat:'persoonlijke-verzorging'}
+);
+
 const navMap={'Persoonlijke Verzorging':'persoonlijke-verzorging','Haarverzorging':'haarverzorging','Natuurlijke zeep':'natuurlijke-zeep','No plastic':'no-plastic','Cadeaus':'cadeaus','In Huis':'in-huis','Eten & Drinken':'eten-drinken','Zelfzorg':'zelfzorg','DIY':'diy','Nieuw':'nieuw','Sale':'sale'};
 document.querySelectorAll('.nav a').forEach(a=>{const key=navMap[a.textContent.trim()];if(key)a.href='?category='+key});
 document.querySelectorAll('.feature-grid a').forEach(a=>{const t=a.querySelector('h3')?.textContent.trim();if(t&&navMap[t])a.href='?category='+navMap[t]});
