@@ -24,4 +24,4 @@ function render(list,target){
 render(products.filter(p=>p.section==='popular'),'popular');
 render(products.filter(p=>p.section==='new'),'new');
 render(products.filter(p=>p.section==='sale'),'saleProducts');
-document.getElementById('menuToggle')?.addEventListener('click',()=>document.getElementById('nav')?.classList.toggle('open'));
+document.getElementById('menuToggle')?.addEventListener('click',()=>{const button=document.getElementById('menuToggle'),nav=document.getElementById('nav');if(!button||!nav)return;const open=nav.classList.toggle('open');button.setAttribute('aria-expanded',String(open));button.setAttribute('aria-label',open?'Menu sluiten':'Menu openen')});
