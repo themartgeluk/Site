@@ -2,6 +2,7 @@
  const $=(s,r=document)=>r.querySelector(s), all=(s,r=document)=>[...r.querySelectorAll(s)];
  const euro=n=>'€'+Number(n||0).toFixed(2).replace('.',',');
  const parsePrice=t=>Number(String(t||'').replace(/[^0-9,]/g,'').replace(',','.'))||0;
+ const slug=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
  let cart=[];try{cart=JSON.parse(localStorage.getItem('vindoc-cart')||'[]')}catch(e){}
  const drawer=$('#cartDrawer'),backdrop=$('#cartBackdrop'),items=$('#cartItems');
  function persist(){try{localStorage.setItem('vindoc-cart',JSON.stringify(cart))}catch(e){}}
